@@ -2,6 +2,60 @@
 
 All changes are in `index.html` unless noted. `data/streets.json` and `scripts/build_data.py` are unchanged since v1.
 
+## v124
+
+- The street search is a fold, "Pick a street, intersection or place", like Copy / Save and Import. It starts open and remembers if you close it.
+- Files you import take blue, violet, aqua and near-black first. Orange, red, magenta and yellow, which look like a picked street, and green, which looks like a bike lane, come last.
+- OSM paths are off to start. In Block Party they show only in Ride mode: on when a ride starts, off when its bar closes. Pathfinder keeps the Layers row, off.
+- While Nearby is open, Muni, bike lanes, Slow Streets, OSM paths and land use are hidden, and they come back when it closes.
+- Pathfinder leaves out the historic maps: the 1850s shorelines, water and marsh, and the Coast Survey charts (feature `history`). Sea level rise stays.
+
+## v123
+
+- The Coast Survey chart's row in the map key has a 1853 | 1857 switch, so you can flip between the two charts without opening Layers. Only one shows at a time, as before.
+
+## v122
+
+- Shoreline colors: 1850–52 is now violet and 1857 dark red (1853 stays orange), so they can't be confused with a marsh's edges, which are always green (marsh edge) and blue (water's edge).
+- Those edge colors come from each line's role in sf-blocks, not from being in Mission Bay, so Crissy Field and the Islais / Du Vrees Creek marsh will color the same way when they're added. In any marsh area, both of its surveys' shores show together.
+- The map key's marsh rows say "Marsh", "Marsh edge (earlier survey)" and "Water's edge (later survey)", since they'll cover more than Mission Bay.
+
+## v121
+
+- The 1857 Coast Survey chart uses sf-blocks' new georeference, fitted to 338 street corners (3.7 m), instead of the 3-point one from Allmaps. It also keeps the bay and the shore in view; the old one cut the chart off at the waterline. Needs burritojustice/sf-blocks#81 to be live.
+
+## v120
+
+- The Coast Survey charts as a map layer: Layers → Shoreline and sea level → Coast Survey chart, 1853 or 1857, with an opacity slider (remembered). They're David Rumsey's scans, warped into map tiles by Allmaps. 1853 uses sf-blocks' georeference (146 street corners); 1857 uses one made in Allmaps from 3 points, so it's close but rough until sf-blocks has its own. Credited to the David Rumsey Map Collection and Allmaps in the map's credits.
+- Over satellite, Mission Bay's marsh and water are see-through like the rest of the 1850s water. Its three layers were stacked, which came out nearly solid; they now sit side by side, using sf-blocks' water with the bay cut out (until that's live, the bay stays as it was).
+- The OSM paths row in Layers has its swatch (it showed "undefined").
+
+## v119
+
+- One-way arrows have a box in the map key, remembered between visits. They turn off by themselves while the historic shoreline or water is on (freeways under the 1850s bay were thick with arrows); tick the box to bring them back.
+- Over satellite, the 1850s water and Mission Bay's marsh are a little see-through (75%).
+- The salt marsh's grass tufts are back from zoom 17, small and light: 0.5 px at 45%, on every other dash.
+
+## v118
+
+- The marsh's ruled lines are much lighter, so streets and the basemap show through: olive dashes 0.5 px wide at 40% from zoom 15 (they were 1.1 px and solid), drawn over the tint instead of repainting it. Zoomed in close, the brown line between them is 0.4 px at 12% (it was 0.8 px at 22%).
+
+## v117
+
+- In Mission Bay, the 1853 shore is drawn in blue, so Mission Creek's channels stand out, and the 1850–52 shore (the marsh's upland edge) in green. Both have rows in the map key while the shoreline is on.
+- No more grass tufts: zoomed in close, the marsh's olive lines get an extremely faint brown line between them instead.
+
+## v116
+
+- Water in the 1850s now shows Mission Bay's marsh: the space between the 1850–52 shore and the 1853 shore, from Steamboat Point to Pt. San Quentin. It's a muddy tint zoomed out, with ruled olive and brown lines from zoom 15 and grass tufts from 17, the way the Coast Survey engraved marsh. The 1853 water is drawn over it, so Mission Creek's channels show winding through to the lagoon.
+- In Mission Bay the 1850–52 and 1853 shorelines show together; downtown and out to Fort Mason they still show one survey at a time.
+- The marsh shows with the 1850–52 and 1853 water, not 1857, and has its own row in the map key. It comes from sf-blocks' new `shoreline_marsh` layer; until that's live there's no marsh.
+
+## v115
+
+- **Ride moved to the map controls** on the right, as a bike button under ◎. It turns blue while you ride, with a blinking dot (yellow and still while paused). Tap it to show or hide the ride bar. The toolbar on phones is now just ☰ and Nearby.
+- **Fixed: removing a street with × left it highlighted** on the map, mostly on phones, where a tap leaves the highlight on. Removing a card, Clear and Start over now clear it.
+
 ## v114
 
 - **Water in the 1850s** (was Water in 1850–52) is now a pill: Off · 1850–52 · 1853 · 1857, one at a time. 1853 and 1857 cover the northeast waterfront: piers show as land, and 1857 has its wharves, Crissy Field's marsh and Islais Creek. The map key names the year shown.

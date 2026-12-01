@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: v114 -->
+<!-- build: v124 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -563,6 +563,9 @@ body.bp-full .map-wrap { position: fixed !important; inset: 0; height: 100vh; he
 .lyr-row > .lseg.flavor-seg { grid-column: 1 / -1 !important; justify-self: start; }
 .flavor-seg button { padding: 4px 8px; }
 .legend li.lg-has-box { position: relative; padding-left: 20px; }
+.chart-op { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #555; }
+.chart-op input { flex: 1; min-width: 80px; }
+.chart-op output { min-width: 3em; text-align: right; }
 .legend .lg-onoff { position: absolute; left: 0; top: 3px; margin: 0; width: 13px; height: 13px; cursor: pointer; }
 .legend li.lg-off > :not(.lg-onoff) { opacity: .45; }
 .legend tr[data-hl] { cursor: pointer; }
@@ -578,6 +581,7 @@ span.dl-what label { display: inline-flex; gap: 4px; align-items: center; white-
 .sel-check { display: flex; gap: 6px; align-items: center; margin: 8px 0 0 62px; font-size: 13px; cursor: pointer; }
 #pick-mode button { padding: 3px 8px; }
 .save-panel { margin-top: 10px; }
+.pick-panel { margin-top: 0; padding-bottom: 8px; } .pick-panel > summary { margin-bottom: 4px; } .pick-panel[open] > summary { margin-bottom: 10px; }   /* v124 */
 .tbl.tbl-nbmode th { white-space: normal; max-width: 110px; vertical-align: bottom; font-size: 12px; line-height: 1.2; }
 .tbl.tbl-nbmode th:nth-child(2) { max-width: 240px; }
 .tbl.tbl-nbmode td.tbl-num { text-align: right; max-width: 110px; }
@@ -792,7 +796,11 @@ li.seg[tabindex]:focus-visible { outline: 3px solid #1C7ED6; outline-offset: 2px
 .gap-connect { font: 700 12px/1 system-ui, sans-serif; color: #fff; background: #E03131; border: 2px solid #fff; border-radius: 10px; padding: 5px 8px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.25); white-space: nowrap; }
 .gap-connect:hover { background: #C92A2A; }
 .gap-bar { display: flex; gap: 10px; align-items: center; margin: 4px 0 8px; } .gap-bar[hidden] { display: none; } .gap-bar small { color: var(--ink-soft); }
-#ride-btn.is-riding { display: inline-flex; align-items: center; gap: 6px; background: #1C7ED6; color: #fff; border-color: #1C7ED6; }
+.bp-ctl #ride-btn { position: relative; } .bp-ctl button[hidden] { display: none; }
+.bp-ctl #ride-btn svg { width: 19px; height: 19px; stroke-width: 1.8; }
+.bp-ctl #ride-btn.is-riding { background: #1C7ED6; } .bp-ctl #ride-btn.is-riding svg { stroke: #fff; }
+.bp-ctl #ride-btn .ride-dot { position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; }
+.bp-ctl #ride-btn.is-paused .ride-dot { animation: none; background: #FFD43B; }
 .bp-ctl #ctl-me.is-following { background: #1C7ED6; } .bp-ctl #ctl-me.is-following svg { stroke: #fff; }
 .ride-dot { width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: ride-blink 1.2s infinite; }
 @keyframes ride-blink { 50% { opacity: .3; } }
@@ -867,6 +875,11 @@ li.seg[tabindex]:focus-visible { outline: 3px solid #1C7ED6; outline-offset: 2px
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* v123: 1853 | 1857 switch on the chart's key row */
+#legend .lg-pick { display: inline-flex; margin-left: 6px; border: 1px solid #222; border-radius: 4px; overflow: hidden; vertical-align: middle; flex: none; }
+#legend .lg-pick button { font: inherit; font-size: 11px; line-height: 1; padding: 2px 5px; border: 0; background: #fff; color: #222; cursor: pointer; }
+#legend .lg-pick button + button { border-left: 1px solid #222; }
+#legend .lg-pick button[aria-pressed="true"] { background: #222; color: #fff; }
 </style>
 </head>
 <body>
@@ -881,6 +894,8 @@ li.seg[tabindex]:focus-visible { outline: 3px solid #1C7ED6; outline-offset: 2px
   </header>
 
   <section class="lookup" aria-label="Find a block">
+    <details class="sel-panel pick-panel" id="pick-panel" open>
+    <summary data-i18n="pickTitle">Pick a street, intersection or place</summary>
     <div class="step" id="step-street">
       <label class="step-label" for="street-input"><span class="num n1">1</span><span data-i18n="streetLabel">Your street</span></label>
       <div class="combo" id="street-combo">
@@ -935,6 +950,7 @@ li.seg[tabindex]:focus-visible { outline: 3px solid #1C7ED6; outline-offset: 2px
         </div>
       </div>
     </div>
+    </details>
 
     <div class="lookup-foot">
       <div class="foot-row">
@@ -977,9 +993,6 @@ li.seg[tabindex]:focus-visible { outline: 3px solid #1C7ED6; outline-offset: 2px
       </div>
       <div class="map-toggle single sun">
         <button type="button" id="quiet-btn" aria-expanded="false" aria-controls="quiet-panel">✦ <span data-i18n="quietBtn">Quiet streets</span><span class="badge" id="quiet-badge" hidden></span> ▾</button>
-      </div>
-      <div class="map-toggle single keep">
-        <button type="button" id="ride-btn" aria-pressed="false" data-i18n-title="rideTitle" title="Ride: add the streets you ride along"><span data-i18n="rideBtn">🚲 Ride</span></button>
       </div>
       <div class="map-toggle single" id="focus-wrap">
         <button type="button" id="focus-btn" aria-expanded="false" aria-haspopup="true" data-i18n-title="focusBtnTitle" title="Choose what clicks on the map go to"><span data-i18n="focusBtn">Focus</span><b id="focus-name"></b> ▾</button>
@@ -1049,7 +1062,7 @@ li.seg[tabindex]:focus-visible { outline: 3px solid #1C7ED6; outline-offset: 2px
         <li><span class="sw"><svg viewBox="0 0 24 12"></svg><svg viewBox="0 0 16 16" class="dot"><circle cx="8" cy="8" r="4" fill="#fff" stroke="#1E2340" stroke-width="2"/></svg></span><span data-i18n="lgEnds">Corners</span></li>
         <li><span class="sw"><svg viewBox="0 0 24 12"><line class="lg-other" x1="3" y1="6" x2="21" y2="6" stroke="#7D86B5" stroke-opacity=".6" stroke-width="2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgOther">Other streets</span></li>
         <li id="lg-quiet" hidden><span class="sw"><svg viewBox="0 0 24 12"><line x1="3" y1="6" x2="21" y2="6" stroke="#B5179E" stroke-width="6" stroke-linecap="round"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgQuiet">Quiet street matches</span></li>
-        <li id="lg-oneway" hidden><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#7D86B5" stroke-opacity=".6" stroke-width="2"/><path d="M15 6 l-6 -4 v8z" fill="#545B7F"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgOneway">One-way</span></li>
+        <li id="lg-oneway" hidden><label class="lg-toggle" data-i18n-title="lgOnewayTitle" title="One-way arrows (off by themselves while a historic layer is on)"><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#7D86B5" stroke-opacity=".6" stroke-width="2"/><path d="M15 6 l-6 -4 v8z" fill="#545B7F"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgOneway">One-way</span><input autocomplete="off" type="checkbox" id="lg-oneway-on" checked></label></li>
         <li id="lg-lyr-muni" hidden><label class="lg-toggle" data-i18n-title="lgMuniNumsTitle" title="Show the route numbers on the map (there are a lot downtown)"><span class="sw"><svg viewBox="0 0 24 12"><line x1="2" y1="6" x2="22" y2="6" stroke="#D9480F" stroke-opacity=".3" stroke-width="10" stroke-linecap="round"/><line x1="2" y1="6" x2="22" y2="6" stroke="#7D86B5" stroke-opacity=".6" stroke-width="2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span><span data-i18n="lgMuni">Muni routes</span>, <svg class="lg-shield" viewBox="0 0 16 12" aria-hidden="true"><rect x="0" y="1" width="16" height="10" rx="3" fill="#D9480F"/><text x="8" y="9" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">14</text></svg> <span data-i18n="lgMuniNums">numbers</span></span><input autocomplete="off" type="checkbox" id="lg-muni-nums-check" checked></label></li>
         <li id="lg-lyr-bike" hidden><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="3" x2="23" y2="3" stroke="#1A7F37" stroke-width="3"/><line x1="1" y1="9.5" x2="23" y2="9.5" stroke="#1A7F37" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgBike">Bike lanes (dashed: shared routes)</span></li>
         <li id="lg-lyr-osm" hidden><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="3.5" x2="23" y2="3.5" stroke="#8B5A2B" stroke-width="2.4" stroke-linecap="round"/><line x1="1" y1="9" x2="23" y2="9" stroke="#6B4423" stroke-width="3" stroke-dasharray="1.5 1.5"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgOsm">OSM paths (click to add)</span></li>
@@ -1063,10 +1076,14 @@ li.seg[tabindex]:focus-visible { outline: 3px solid #1C7ED6; outline-offset: 2px
         <li id="lg-lyr-schools" hidden><span class="sw"><svg viewBox="0 0 24 12"></svg><svg viewBox="0 0 16 16" class="dot"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5" fill="#8A5A00" stroke="#fff"/><path d="M4.5 8 L8 5 L11.5 8 V11.5 H4.5Z" fill="#fff"/></svg></span><span data-i18n="lgSchools">Schools</span></li>
         <li id="lg-lyr-stations" hidden><span class="sw"><svg viewBox="0 0 24 12"><circle cx="18" cy="6" r="6" fill="#C92A2A" stroke="#fff"/><text x="18" y="9" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">F</text></svg><svg viewBox="0 0 16 16" class="dot"><circle cx="8" cy="8" r="7" fill="#1E3A8A" stroke="#fff"/><text x="8" y="11" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">P</text></svg></span><span data-i18n="lgStations">Fire / police stations</span></li>
         <li id="lg-lyr-health" hidden><span class="sw"><svg viewBox="0 0 24 12"><rect x="12" y="0" width="12" height="12" rx="3" fill="#0B7285" stroke="#fff"/><text x="18" y="9.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff">H</text></svg><svg viewBox="0 0 16 16" class="dot"><circle cx="8" cy="8" r="6" fill="#0B7285" stroke="#fff"/><path d="M8 5v6M5 8h6" stroke="#fff" stroke-width="2"/></svg></span><span data-i18n="lgHealth">Hospitals / clinics</span></li>
-        <li class="lg-shore lg-has-box" data-shore="1850–52" hidden><input type="checkbox" class="lg-onoff" data-lg-shore="1850–52" checked><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#1C7ED6" stroke-width="2.2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span></span></li>
+        <li class="lg-shore lg-has-box" data-shore="1850–52" hidden><input type="checkbox" class="lg-onoff" data-lg-shore="1850–52" checked><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#7048E8" stroke-width="2.2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span></span></li>
         <li class="lg-shore lg-has-box" data-shore="1853" hidden><input type="checkbox" class="lg-onoff" data-lg-shore="1853" checked><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#E8590C" stroke-width="2.2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span></span></li>
-        <li class="lg-shore lg-has-box" data-shore="1857" hidden><input type="checkbox" class="lg-onoff" data-lg-shore="1857" checked><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#2F9E44" stroke-width="2.2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span></span></li>
+        <li class="lg-shore lg-has-box" data-shore="1857" hidden><input type="checkbox" class="lg-onoff" data-lg-shore="1857" checked><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#A61E4D" stroke-width="2.2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span></span></li>
         <li id="lg-lyr-water1850" hidden><span class="sw"><svg viewBox="0 0 24 12"><rect width="24" height="12" rx="2" fill="#A6C8E0" class="lg-water1850"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgWater1850">Water in 1850–52</span></li>
+        <li id="lg-lyr-chart" hidden><span class="sw"><svg viewBox="0 0 24 12"><rect width="24" height="12" rx="2" fill="#E9DFC6"/><path d="M1 8 C6 5 10 10 15 6 S21 7 23 5" fill="none" stroke="#8C7A55" stroke-width="1.2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span id="lg-chart-text"></span><span class="lg-pick" role="group" data-lg-chart></span></li>
+        <li id="lg-marsh" hidden><span class="sw"><svg viewBox="0 0 24 12"><rect width="24" height="12" rx="2" fill="#D9DCB4"/><path d="M3 3.5h7M14 3.5h7M8 8.5h7M19 8.5h3" stroke="#6B6B2E" stroke-width="1.2" stroke-linecap="round"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgMarsh">Marsh</span></li>
+        <li id="lg-marsh-edge" hidden><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#4C8C2B" stroke-width="2.2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgMarshEdge">Marsh edge (earlier survey)</span></li>
+        <li id="lg-bay-edge" hidden><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#1971C2" stroke-width="2.2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgBayEdge">Water's edge (later survey)</span></li>
         <li id="lg-lyr-slr24" hidden><span class="sw"><svg viewBox="0 0 24 12"><rect x="1" y="1" width="22" height="10" rx="2" fill="#1971C2" fill-opacity=".25" stroke="#1971C2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgSlr24">Sea level rise 24″ + 100-year storm</span></li>
         <li id="lg-lyr-slr66" hidden><span class="sw"><svg viewBox="0 0 24 12"><rect x="1" y="1" width="22" height="10" rx="2" fill="#7048E8" fill-opacity=".25" stroke="#7048E8"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgSlr66">Sea level rise 66″ + 100-year storm</span></li>
         <li id="lg-lyr-slr108" hidden><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#0B7285" stroke-width="2"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgSlr108">Sea level rise 108″ zone (edge)</span></li>
@@ -1409,7 +1426,7 @@ window.GoogleDrive = (() => {
 
 </script>
 <script>
-const _BUILD_VERSION = 'v114';
+const _BUILD_VERSION = 'v124';
 // airmapper-lib (burritojustice/airmapper-lib), shared with Airmapper: how a row picks its shape, CNNs or
 // lat / lon (geometryOf), and the switch from dots to shapes by zoom (autoZoom). Pinned to a commit, with
 // the same commit in vendor/airmapper-lib.js for when jsDelivr can't be reached.
@@ -1490,6 +1507,7 @@ const CONFIG = {
 // features that can be turned off for a copy; each one's entry points check feat('<key>')
 const FEATURES = {
   ride: 'Ride: GPS rides that add the streets you ride along (🚲 Ride button, ride links, replaying GPX files)',
+  history: 'Historic maps: 1850s shorelines, water and marsh, and the Coast Survey charts (Layers rows, key rows, links)',
 };
 const SITES = {
   'block-party': { hosts: ['burritojustice.github.io'] },
@@ -1498,7 +1516,8 @@ const SITES = {
     name: 'Pathfinder',
     pageTitle: 'Pathfinder: find your block',
     logo: 'sites/pathfinder/civic-joy.png',
-    features: { ride: false },
+    features: { ride: false, history: false },
+    strings: { grpWater: 'Sea level rise' },
     files: [
       { url: 'sites/pathfinder/block-party-2026.csv', name: 'Block Parties 2026' },
       { url: 'sites/pathfinder/green-infrastructure.csv', name: 'Green Infrastructure' },
@@ -1601,7 +1620,7 @@ const I18N = {
     quietCount: '{n} streets match', quietIntCount: '{n} intersections', quietCorners: 'Intersections',
     quiet_tee: 'T intersections', quiet_teeHint: 'Only three streets meet, like an alley off a street', quiet_skew: 'Streets meeting at an angle',
     quiet_skewHint: 'A corner sharper than {a}° between two streets', quietIntTip: '{legs} streets meet · sharpest corner {corner}°', quietNone: 'Pick at least one in the first group', quietHint: 'Matches show in magenta. Tap one to add it to your list.',
-    quietClear: 'Clear', lgQuiet: 'Quiet street matches', lgOneway: 'One-way',
+    quietClear: 'Clear', lgQuiet: 'Quiet street matches', lgOneway: 'One-way', lgOnewayTitle: 'One-way arrows (off by themselves while a historic layer is on)',
     north: 'north', south: 'south', east: 'east', west: 'west',
     dataNote: 'Street data from DataSF, Streets – Active and Retired, updated {date}.',
     typeMore: 'Keep typing to see more streets',
@@ -1641,7 +1660,8 @@ const I18N = {
     shoreY1850: '1850–52', shoreY1853: '1853', shoreY1857: '1857', shoreAll: 'All', lgShoreY: 'Shoreline {y}',
     lyr_slr: 'Sea level rise', lyr_slrHint: '24″ and 66″ with a 100-year storm; SFPUC’s 108″ zone', slrBtn24: '24″', slrBtn66: '66″', slrBtn108: '108″',
     histQuiet: 'Turned off Muni, OSM paths and bike lanes so the shoreline shows. Turn them back on in the map key.',
-    lyr_water1850: 'Water in the 1850s', lyr_water1850Hint: 'Land made since then shows as water', lgWater1850: 'Water in 1850–52', lgWaterY: 'Water in {y}',
+    lyr_chart: 'Coast Survey chart', lyr_chartHint: 'The engraved map, from David Rumsey', chartY1853: '1853', chartY1857: '1857', chartOpacity: 'Opacity', lgChartY: 'Coast Survey chart, {y}', lgChart: 'Coast Survey chart',
+    lyr_water1850: 'Water in the 1850s', lyr_water1850Hint: 'Land made since then shows as water', lgWater1850: 'Water in 1850–52', lgWaterY: 'Water in {y}', lgMarsh: 'Marsh', lgMarshEdge: 'Marsh edge (earlier survey)', lgBayEdge: "Water's edge (later survey)",
     lyr_slr24: 'Sea level rise 24″', lyr_slr24Hint: 'With a 100-year storm (66″ of water)', lgSlr24: 'Sea level rise 24″ + 100-year storm',
     lyr_slr66: 'Sea level rise 66″', lyr_slr66Hint: 'With a 100-year storm (108″ of water)', lgSlr66: 'Sea level rise 66″ + 100-year storm',
     lyr_slr108: 'Sea level rise 108″ zone', lyr_slr108Hint: 'SFPUC: its edge, a planning line', lgSlr108: 'Sea level rise 108″ zone (edge)',
@@ -1771,7 +1791,7 @@ const I18N = {
     tablePicks: 'Picked {set} ({n})',
     fmtShape: 'Shape', shapeCircle: 'Circle', shapeStar: 'Star', shapeSquare: 'Square', shapeTriangle: 'Triangle', shapeDiamond: 'Diamond', pickHint: 'Click inside blocks on the map to add them; click one again to drop it', pickNone: 'No streets around those areas',
     pickAdded: 'Added {n} streets around {a} areas',
-    selTitle: 'Select blocks', selGrow: 'Extend street selections', saveTitle: 'Copy / Save', copyStep: 'Copy', dlStep: 'Save', dlPicked: 'Blocks', selSave: 'Save', selEdit: 'Edit',
+    selTitle: 'Select blocks', selGrow: 'Extend street selections', saveTitle: 'Copy / Save', pickTitle: 'Pick a street, intersection or place', nbQuiet: 'Muni, bike lanes and other street layers are hidden while Nearby is open', copyStep: 'Copy', dlStep: 'Save', dlPicked: 'Blocks', selSave: 'Save', selEdit: 'Edit',
     selTrim: 'Trim: click a street on the map to take it out (or uncheck its card).',
     aroundBtn: '＋ Around the blocks', aroundWorking: 'Finding the streets around these blocks…', aroundNone: 'No more streets around these blocks',
     aroundAdded: 'Added {n} streets around {b} assessor blocks',
@@ -2730,6 +2750,11 @@ function setupForm() {
     try { localStorage.setItem(MUNI_NUMS_KEY, showMuniNums ? '1' : '0'); } catch (err) { }
     updateOverlays();
   });
+  $('lg-oneway-on').addEventListener('change', e => {
+    showOneway = e.target.checked; onewayForced = showOneway && histOn();
+    try { localStorage.setItem(ONEWAY_KEY, showOneway ? '1' : '0'); } catch (err) { }
+    updateOneway();
+  });
   $('lg-cross').checked = showCross;
   $('lg-cross').addEventListener('change', e => {
     showCross = e.target.checked;
@@ -2816,7 +2841,7 @@ function startOver({ keepView = false } = {}) {
 }
 // what both buttons clear besides the list: file rows picked onto cards, Nearby results, the How near area
 function clearPicked() {
-  try { Drops.cards.clear(); NearbyView.clear(true); Drops.showExtent(null); lastCardCnn = null; Places.clear(); } catch (e) { }   // not there yet while the page starts
+  try { Drops.cards.clear(); NearbyView.clear(true); Drops.showExtent(null); lastCardCnn = null; Places.clear(); clearHover(); } catch (e) { }   // not there yet while the page starts
 }
 // Empties the block list (and the cross street / number fields) but keeps the street and the map view
 function clearSelections() {
@@ -3317,6 +3342,21 @@ let showMuniNums = (() => { try { return localStorage.getItem(MUNI_NUMS_KEY) !==
 let showCross = (() => { try { return localStorage.getItem(CROSS_KEY) !== '0'; } catch (e) { return true; } })();
 const CROSS_MAX = 3;      // more streets than this picked: cross streets stay off unless turned on (crossForced)
 let crossForced = false;
+// one-way arrows (v119): a box in the map key, saved; off by themselves while the historic shoreline or water is
+// on (freeways under the 1850s bay are thick with arrows), unless the box is ticked again then (onewayForced)
+const ONEWAY_KEY = 'bp-oneway';
+let showOneway = (() => { try { return localStorage.getItem(ONEWAY_KEY) !== '0'; } catch (e) { return true; } })();
+let onewayForced = false;
+const histOn = () => typeof overlayMode !== 'undefined' && (overlayMode.shoreline !== 'off' || overlayMode.water1850 !== 'off');
+const onewayOn = () => showOneway && (!histOn() || onewayForced);
+function updateOneway() {
+  if (typeof map === 'undefined' || !map || !map.getLayer('bp-oneway')) return;
+  if (!histOn()) onewayForced = false;
+  const on = onewayOn(), box = $('lg-oneway-on');
+  if (box && box.checked !== on) box.checked = on;
+  $('lg-oneway').classList.toggle('lg-off', !on);
+  map.setPaintProperty('bp-oneway', 'icon-opacity', on ? 0.8 : 0);
+}
 function updateCross() {
   if (typeof map === 'undefined' || !map || !map.getLayer('bp-context')) return;
   const many = state.checked.size > CROSS_MAX && !crossForced;
@@ -3962,9 +4002,12 @@ const Ride = (() => {
     let el = $('ride-bar');
     if (!el) { el = document.createElement('div'); el.id = 'ride-bar'; el.className = 'ride-bar'; document.querySelector('.map-wrap').appendChild(el); el.addEventListener('click', onBar); }
     const rb = $('ride-btn'); rb.setAttribute('aria-pressed', on); rb.classList.toggle('is-riding', on);
-    rb.innerHTML = on ? `<span class="ride-dot"></span>${esc(t(paused ? 'ridePaused' : 'rideRiding'))}` : esc(t('rideBtn'));
+    rb.classList.toggle('is-paused', on && paused);
+    rb.innerHTML = ICO_BIKE + (on ? '<span class="ride-dot"></span>' : '');
+    rb.title = on ? (paused ? t('ridePaused') : t('rideLiveTitle')) : t('rideTitle'); rb.setAttribute('aria-label', rb.title);
     const meB = $('ctl-me'); if (meB) meB.classList.toggle('is-following', on && follow);
     el.hidden = !(on || done) || el.dataset.closed === '1';
+    rideOsm(on || !el.hidden);   // v124: OSM paths show only while riding (or reviewing a ride that just ended)
     $('ride-lost').hidden = !(on && !follow);
     if (el.hidden) return;
     if (done) {
@@ -4491,6 +4534,7 @@ function removeCard(cnn) {
   state.results = state.results.filter(s => s.cnn !== cnn);
   state.checked.delete(cnn);
   if (!state.results.length) state.title = '';
+  clearHover(cnn);
   render(); writeHash();
 }
 function toggleChecked(cnn, on) {
@@ -4911,6 +4955,8 @@ const segFeature = (s, props = {}) => ({
 });
 const LABEL_FONT = ['Noto Sans Medium'];
 
+// Ride's button in the map controls (v115)
+const ICO_BIKE = '<svg viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.6"/><circle cx="18.5" cy="16" r="3.6"/><path d="M5.5 16 9 9h7l2.5 7M9 9l3.5 7H5.5M12.5 16 16 9M14.5 5.5H17L16 9M7.5 6.5h3"/></svg>';
 function initMap() {
   map = new maplibregl.Map({
     container: 'map',
@@ -4924,7 +4970,7 @@ function initMap() {
   map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'top-right');
   // full screen and 3D, under the zoom buttons (wired up in setupMapMenus)
   map.addControl({ onAdd() { const d = document.createElement('div'); d.className = 'maplibregl-ctrl maplibregl-ctrl-group bp-ctl';
-    d.innerHTML = `<button type="button" id="ctl-me" aria-pressed="false"></button><button type="button" id="full-btn" aria-pressed="false"></button><button type="button" id="ctl-3d" aria-pressed="false">3D</button>`; return d; }, onRemove() {} }, 'top-right');
+    d.innerHTML = `<button type="button" id="ctl-me" aria-pressed="false"></button><button type="button" id="ride-btn" aria-pressed="false"${feat('ride') ? '' : ' hidden'} title="${esc(t('rideTitle'))}" aria-label="${esc(t('rideTitle'))}">${ICO_BIKE}</button><button type="button" id="full-btn" aria-pressed="false"></button><button type="button" id="ctl-3d" aria-pressed="false">3D</button>`; return d; }, onRemove() {} }, 'top-right');
   return new Promise(res => map.on('load', res));
 }
 // Basemap creek fix, ported from Selecter: OSM tags many Bay Area creeks (some of them underground, like
@@ -5101,6 +5147,7 @@ function addMapLayers() {
 
   // hover + click to add/remove
   const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10 });
+  hoverPopup = popup;
   // the Filter intersections' own popup, set beside the corner (placeBeside) so it doesn't hide the angle
   const qpop = new maplibregl.Popup({ closeButton: false, closeOnClick: false });
   const onCorner = e => map.queryRenderedFeatures(e.point, { layers: ['bp-corners-hit', 'bp-ints'] }).length > 0;
@@ -5189,7 +5236,7 @@ function addMapLayers() {
   map.on('pitchend', () => setLabelMode(map.getPitch() > LABEL_3D_PITCH));
   addOverlayLayers(popup);
   Drops.onMap(popup);
-  map.on('styleimagemissing', e => { if (String(e.id).startsWith('bp-shape-')) addShapeImages(); });
+  map.on('styleimagemissing', e => { if (String(e.id).startsWith('bp-shape-')) addShapeImages(); if (String(e.id).startsWith('bp-marsh-')) addMarshImages(); });
   map.on('click', e => SelAreas.onMapClick(e));
   // a tap on the map folds the map key (its toggle can sit under the toolbar): on phones any tap, on
   // computers a click on empty map, so picking streets doesn't keep closing it (v113)
@@ -5306,7 +5353,7 @@ let basemapLabelIds = [], satOn = false;
 //   3D           buildings, when tilted
 //   labels       all of them, the basemap's (street and place names) included, so nothing above covers a name
 const LAYER_ORDER = [
-  ['shading', id => id === 'bp-place-lot-fill' || id === 'bp-pick-fill' || id === 'bp-near-fill' || id === 'bp-pick-hover-fill' || /^bp-drop-\d+-fill$/.test(id) || /^bp-area-.*-fill$/.test(id) || /^bp-water-over-/.test(id) || /^bp-lyr-slr\d+-fill$/.test(id) || ['bp-lyr-water1850', 'bp-lyr-landuse-fill', 'bp-lyr-lands-fill', 'bp-lyr-buildings-fill'].includes(id)],
+  ['shading', id => id === 'bp-place-lot-fill' || id === 'bp-pick-fill' || id === 'bp-near-fill' || id === 'bp-pick-hover-fill' || /^bp-drop-\d+-fill$/.test(id) || /^bp-area-.*-fill$/.test(id) || /^bp-water-over-/.test(id) || /^bp-lyr-slr\d+-fill$/.test(id) || ['bp-chart', 'bp-lyr-water1850', ...MARSH_LAYERS, 'bp-lyr-landuse-fill', 'bp-lyr-lands-fill', 'bp-lyr-buildings-fill'].includes(id)],
   ['edges', id => id === CONTOUR_LINE || /^bp-lyr-slr\d+-line$/.test(id) || ['bp-lyr-shoreline', 'bp-lyr-curbs', 'bp-lyr-landuse-line', 'bp-adj-lots-casing', 'bp-adj-lots', 'bp-lyr-lands-line', 'bp-lyr-lands-park', 'bp-lyr-buildings-line'].includes(id)
     || /^bp-area-.*-(case|line)$/.test(id)],
   ['streets', id => ['bp-lyr-muni', 'bp-all', 'bp-lyr-osm', 'bp-lyr-osm-steps', 'bp-lyr-osm-hit', 'bp-lyr-bike', 'bp-lyr-bike-dash', 'bp-lyr-slow', 'bp-quiet', 'bp-oneway', 'bp-all-hit'].includes(id)],
@@ -5393,6 +5440,7 @@ function setBasemap(sat) {
     for (const id of ['bp-lyr-bike', 'bp-lyr-bike-dash']) map.setPaintProperty(id, 'line-color', sat ? BIKE_COLOR.sat : BIKE_COLOR.map);
     map.setPaintProperty('bp-lyr-slow', 'line-color', sat ? SLOW_COLOR.sat : SLOW_COLOR.map);
   }
+  histOpacity();
   map.setPaintProperty('bp-all', 'line-color', sat ? '#FFFFFF' : '#7D86B5');
   map.setPaintProperty('bp-all', 'line-opacity', sat ? 0.5 : 0.45);
   document.querySelector('.lg-other').setAttribute('stroke', sat ? '#B8BCD6' : '#7D86B5');
@@ -5474,6 +5522,24 @@ const zoningOf = code => [null, ZONING[(code || '').split('|')[0]] || '#D8D5CE']
 const LAND_DEFAULT = LAND_CATS.filter(c => c[2]).map(c => c[0]);
 let landCats = new Set(LAND_DEFAULT);
 const landColor = ['match', ['get', 'cat'], ...LAND_CATS.flatMap(([k, c]) => [k, c]), '#5F5E5A'];
+const MARSH_LAYERS = ['bp-lyr-marsh-fill', 'bp-lyr-marsh-pat', 'bp-lyr-marsh-water'];
+// the Coast Survey charts (v120): David Rumsey's scans, warped into map tiles by Allmaps from a georeference
+// (Allmaps reads the annotation from its URL). Both are sf-blocks' own, fitted to street corners: 1853 to 146,
+// 1857 to 338 (v121; it was a 3-point one made in Allmaps in 2022)
+const CHARTS = {
+  c1853: { y: '1853', annotation: 'https://burritojustice.github.io/sf-blocks/data/georef/uscs-1853/annotation.json',
+    page: 'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~2210~180022' },
+  c1857: { y: '1857', annotation: 'https://burritojustice.github.io/sf-blocks/data/georef/uscs-1857/annotation.json',
+    page: 'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~239938~5512085' },
+};
+const chartTiles = k => `https://allmaps.xyz/{z}/{x}/{y}.png?url=${encodeURIComponent(CHARTS[k].annotation)}`;
+const CHART_OP_KEY = 'bp-chart-opacity';
+let chartOpacity = (() => { try { const v = +localStorage.getItem(CHART_OP_KEY); return v >= 0.2 && v <= 1 ? v : 0.85; } catch (e) { return 0.85; } })();
+document.addEventListener('click', e => {   // v123: the key's chart switch
+  const b = e.target.closest('[data-lg-chart] button'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  if (b.dataset.v !== overlayMode.chart) setOverlay('chart', b.dataset.v);
+}, true);
 const OVERLAYS = {
   // routes from a zoom before Close up; route numbers from Close up, with the checkbox in the map key
   muni:     { url: 'muni.geojson',     layers: ['bp-lyr-muni', 'bp-lyr-muni-label'], shift: { min: -1 } },
@@ -5494,13 +5560,16 @@ const OVERLAYS = {
   shoreline: { url: 'shoreline.geojson', layers: ['bp-lyr-shoreline'], minzoom: 0,
     modes: [['off', 'lyrOff'], ['y1850', 'shoreY1850'], ['y1853', 'shoreY1853'], ['y1857', 'shoreY1857'], ['all', 'shoreAll']] },
   // one survey at a time (v114): 1853 and 1857 cover only the northeast waterfront
-  water1850: { url: 'shoreline_water.geojson', layers: ['bp-lyr-water1850'], minzoom: 0,
+  // Mission Bay (v116): marsh between the 1850–52 and 1853 shores, with the 1853 water over it (sf-blocks
+  // shoreline_marsh.geojson, loaded with the water)
+  chart: { raster: true, layers: ['bp-chart'], minzoom: 0, modes: [['off', 'lyrOff'], ['c1853', 'chartY1853'], ['c1857', 'chartY1857']] },
+  water1850: { url: 'shoreline_water.geojson', layers: ['bp-lyr-water1850', ...MARSH_LAYERS], minzoom: 0,
     modes: [['off', 'lyrOff'], ['y1850', 'shoreY1850'], ['y1853', 'shoreY1853'], ['y1857', 'shoreY1857']] },
   schools:  { url: 'schools.geojson',  layers: ['bp-lyr-schools'] },
   stations: { url: 'stations.geojson', layers: ['bp-lyr-stations'] },
   health:   { url: 'health.geojson',   layers: ['bp-lyr-health'] },
 };
-const OVERLAY_DEFAULT = { muni: 'close', bike: 'close', slow: 'close', osm: 'paths', landuse: 'off', lands: 'close', schools: 'close', stations: 'close', health: 'close', shoreline: 'off', water1850: 'off', contours: 'off', hillshade: 'on' };
+const OVERLAY_DEFAULT = { muni: 'close', bike: 'close', slow: 'close', osm: 'off', landuse: 'off', lands: 'close', schools: 'close', stations: 'close', health: 'close', shoreline: 'off', water1850: 'off', chart: 'off', contours: 'off', hillshade: 'on' };
 const overlayMode = { ...OVERLAY_DEFAULT };
 const overlayLoaded = new Set();
 const POI_LAYERS = ['bp-lyr-schools', 'bp-lyr-stations', 'bp-lyr-health'];
@@ -5518,7 +5587,7 @@ const LAYER_SECTIONS = [
   ['grpAround', ['muni', 'bike', 'slow', 'osm']],
   ['grpStreet', ['businesses', 'schools', 'stations', 'health', 'trees']],
   ['grpLand', ['landuse', 'lands', 'buildings', 'curbs']],
-  ['grpWater', ['shoreline', 'water1850', 'slr']],   // slr: one pill for slr24 / slr66 / slr108 (v112)
+  ['grpWater', ['chart', 'shoreline', 'water1850', 'slr']],   // slr: one pill for slr24 / slr66 / slr108 (v112)
   ['grpTerrain', ['contours', 'hillshade']],
   ['grpBasemap', ['basemap']],
 ];
@@ -5554,7 +5623,7 @@ async function setFlavor(v) {
     }
   }
   if (st.sprite && map.setSprite) try { map.setSprite(st.sprite); } catch (e) { }
-  if (map.getLayer('bp-lyr-water1850')) map.setPaintProperty('bp-lyr-water1850', 'fill-color', basemapWater(st));
+  for (const id of ['bp-lyr-water1850', 'bp-lyr-marsh-water']) if (map.getLayer(id)) map.setPaintProperty(id, 'fill-color', basemapWater(st));
   document.querySelector('.lg-water1850')?.setAttribute('fill', basemapWater(st));
   document.documentElement.dataset.mapFlavor = v;   // not data-flavor: the menus look for buttons with that (v113)
 }
@@ -5683,7 +5752,8 @@ const onPoi = e => hoverHit(e, HOVER.points());
 const onBuilding = e => hoverHit(e, HOVER.buildings());
 const onArea = e => hoverHit(e, HOVER.areas());
 
-const SHORE_COLORS = { '1850–52': '#1C7ED6', '1853': '#E8590C', '1857': '#2F9E44' };
+// survey colors stay off blue and green (v122): those mean a marsh's water's edge and marsh edge, in any marsh area
+const SHORE_COLORS = { '1850–52': '#7048E8', '1853': '#E8590C', '1857': '#A61E4D' };
 // the shoreline pill picks one survey or all; the map key's boxes turn single surveys off (v112)
 const SHORE_MODE = { y1850: ['1850–52'], y1853: ['1853'], y1857: ['1857'], all: ['1850–52', '1853', '1857'] };
 const shoreOff = new Set();
@@ -5706,6 +5776,71 @@ function syncSlrPill() {
 }
 // the historic layers turn off Muni, OSM paths and bike lanes, the way their map-key boxes do, so they stay listed
 const HIST_QUIET = ['muni', 'osm', 'bike'];
+// v124: Block Party shows OSM paths only in Ride mode: turned on when a ride starts (paths), off when its bar closes.
+// Copies without Ride (Pathfinder) keep the Layers row, off to start
+let rideOsmOn = false, osmByRide = false;
+const osmAllowed = () => !feat('ride') || rideOsmOn;
+function rideOsm(m) {
+  if (m === rideOsmOn) return;
+  rideOsmOn = m;
+  if (m && overlayMode.osm === 'off') { osmByRide = true; setOverlay('osm', 'paths'); }
+  else if (!m && overlayMode.osm !== 'off') { osmByRide = false; setOverlay('osm', 'off'); }
+  if (typeof setupMapMenusRows === 'function') setupMapMenusRows();
+}
+// v124: historic maps (1850s shorelines, water and marsh, Coast Survey charts) can be left out of a copy
+const HISTORY_KEYS = ['shoreline', 'water1850', 'chart'];
+const layerHidden = k => (HISTORY_KEYS.includes(k) && !feat('history')) || (k === 'osm' && !osmAllowed());
+// over satellite the 1850s water and the marsh are a little see-through (v119)
+const HIST_SAT_OPACITY = 0.75;
+function histOpacity() {
+  for (const id of ['bp-lyr-water1850', 'bp-lyr-marsh-fill', 'bp-lyr-marsh-water']) if (map.getLayer(id)) map.setPaintProperty(id, 'fill-opacity', satOn ? HIST_SAT_OPACITY : 1);
+  if (map.getLayer('bp-lyr-marsh-pat')) map.setPaintProperty('bp-lyr-marsh-pat', 'fill-opacity', ['step', ['zoom'], 0, 15, satOn ? HIST_SAT_OPACITY : 1]);
+}
+// Mission Bay's marsh (v116): sf-blocks' shoreline_marsh.geojson, loaded once the water is on. Shown with the
+// 1850–52 and 1853 water; older sf-blocks copies don't have the file, and then there's no marsh
+const MARSH_SURVEYS = ['1850–52', '1853'];
+const MARSH = { tint: '#D9DCB4', olive: 'rgba(107, 107, 46, 0.4)', brown: 'rgba(122, 90, 46, 0.12)', tuft: 'rgba(107, 107, 46, 0.45)', waterEdge: '#1971C2', marshEdge: '#4C8C2B' };
+let marshLoaded = false, marshLoading = null;
+const marshOutside = new Set();   // surveys whose water outside the bay is in the marsh file (v120)
+function loadMarsh() {
+  marshLoading ||= SFBlocks.ready.then(reg => SFBlocks.json(reg.layers + 'shoreline_marsh.geojson'))
+    .then(d => { map.getSource('lyr-marsh')?.setData(d); marshLoaded = true;
+      for (const f of d.features || []) if (f.properties.kind === 'outside') marshOutside.add(f.properties.survey);
+      applyOverlay('water1850'); updateOverlays(); })
+    .catch(err => { console.warn('[block-party] no Mission Bay marsh', err); });
+  return marshLoading;
+}
+// the marsh's ruled lines: a tile of thin, light olive dashes, staggered row to row, on a clear ground (the tint is
+// its own layer underneath); the close-up tile is wider apart, with an extremely faint brown line between the rows
+// and a small, light grass tuft on every other dash (v119), the way the Coast Survey engraved salt marsh
+function marshTile(gap, dash, faint) {
+  const r = 2, w = dash * 4 * r, h = gap * 2 * r, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.lineCap = 'round';
+  if (faint) {
+    g.strokeStyle = MARSH.brown; g.lineWidth = 0.4 * r; g.beginPath();
+    for (const y of [gap * 0.25 * r, gap * 1.25 * r]) { g.moveTo(0, y); g.lineTo(w, y); }
+    g.stroke();
+  }
+  g.strokeStyle = MARSH.olive; g.lineWidth = 0.5 * r; g.beginPath();
+  for (const [y, x0] of [[gap * 0.75 * r, dash * 0.3 * r], [gap * 1.75 * r, dash * 1.3 * r]])
+    for (const x of [x0, x0 + dash * 2 * r]) { g.moveTo(x, y); g.lineTo(x + dash * 1.3 * r, y); }
+  g.stroke();
+  if (faint) {
+    g.strokeStyle = MARSH.tuft; g.lineWidth = 0.5 * r; g.beginPath();
+    for (const [y, x0] of [[gap * 0.75 * r, dash * 0.3 * r], [gap * 1.75 * r, dash * 1.3 * r]]) {
+      const t = gap * 0.32 * r, x = x0 + dash * 0.65 * r;
+      g.moveTo(x - t * 0.45, y); g.lineTo(x - t * 0.7, y - t); g.moveTo(x, y); g.lineTo(x, y - t * 1.15); g.moveTo(x + t * 0.45, y); g.lineTo(x + t * 0.7, y - t);
+    }
+    g.stroke();
+  }
+  return { img: g.getImageData(0, 0, w, h), r };
+}
+function addMarshImages() {
+  for (const [id, gap, dash, faint] of [['bp-marsh-1', 4.5, 4, false], ['bp-marsh-2', 7, 6, true]]) {
+    if (map.hasImage(id)) continue;
+    const { img, r } = marshTile(gap, dash, faint); map.addImage(id, img, { pixelRatio: r });
+  }
+}
 // the basemap's water color (it changes with the map style)
 function basemapWater(st) {
   const w = (st || map.getStyle()).layers.find(l => l.type === 'fill' && l['source-layer'] === 'water');
@@ -5775,8 +5910,25 @@ function addOverlayLayers(popup) {
   map.addLayer({ id: 'bp-lyr-water1850', type: 'fill', source: 'lyr-water1850', layout: { visibility: 'none' },
     paint: { 'fill-color': basemapWater(), 'fill-opacity': 1, 'fill-antialias': false } },
     ['bp-lyr-landuse-fill', 'bp-lyr-lands-fill'].find(id => map.getLayer(id)) || landBelow);   // under today's land use and city land
+  // Mission Bay's marsh (v116): a muddy tint, ruled olive lines from zoom 15 (faint brown lines and grass tufts from 17),
+  // then the 1853 water over it so Mission Creek's channels show
+  map.addSource('chart', { type: 'raster', tiles: [chartTiles('c1853')], tileSize: 256, maxzoom: 19,
+    attribution: 'Coast Survey charts: <a href="https://www.davidrumsey.com/" target="_blank" rel="noopener">David Rumsey Map Collection</a> (CC BY-NC-SA), tiles by <a href="https://allmaps.org/" target="_blank" rel="noopener">Allmaps</a>' });
+  map.addLayer({ id: 'bp-chart', type: 'raster', source: 'chart', layout: { visibility: 'none' }, paint: { 'raster-opacity': chartOpacity, 'raster-fade-duration': 0 } },
+    map.getLayer('bp-lyr-water1850') ? 'bp-lyr-water1850' : landBelow);
+  addMarshImages(); map.addSource('lyr-marsh', { type: 'geojson', data: EMPTY });
+  const mBelow = ['bp-lyr-landuse-fill', 'bp-lyr-lands-fill'].find(id => map.getLayer(id)) || landBelow;
+  map.addLayer({ id: 'bp-lyr-marsh-fill', type: 'fill', source: 'lyr-marsh', filter: ['==', ['get', 'kind'], 'marsh'], layout: { visibility: 'none' },
+    paint: { 'fill-color': MARSH.tint, 'fill-opacity': 1, 'fill-antialias': false } }, mBelow);
+  map.addLayer({ id: 'bp-lyr-marsh-pat', type: 'fill', source: 'lyr-marsh', filter: ['==', ['get', 'kind'], 'marsh'], layout: { visibility: 'none' },
+    paint: { 'fill-pattern': ['step', ['zoom'], 'bp-marsh-1', 17, 'bp-marsh-2'], 'fill-opacity': ['step', ['zoom'], 0, 15, 1] } }, mBelow);
+  map.addLayer({ id: 'bp-lyr-marsh-water', type: 'fill', source: 'lyr-marsh', filter: ['==', ['get', 'kind'], 'water'], layout: { visibility: 'none' },
+    paint: { 'fill-color': basemapWater(), 'fill-opacity': 1, 'fill-antialias': false } }, mBelow);
+  if (satOn) setTimeout(histOpacity);
   map.addLayer({ id: 'bp-lyr-shoreline', type: 'line', source: 'lyr-shoreline', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ['match', ['get', 'survey'], ...Object.entries(SHORE_COLORS).flat(), '#868E96'], 'line-opacity': 0.9,
+    paint: { 'line-color': ['case', ['==', ['get', 'marsh'], 'edge'], MARSH.marshEdge, ['==', ['get', 'marsh'], 'water'], MARSH.waterEdge,
+      ['==', ['get', 'mission_bay'], true], ['match', ['get', 'survey'], '1853', MARSH.waterEdge, '1850–52', MARSH.marshEdge, '#868E96'],
+      ['match', ['get', 'survey'], ...Object.entries(SHORE_COLORS).flat(), '#868E96']], 'line-opacity': 0.9,
       'line-width': zw(1, 2, 3) } }, landBelow);
   document.querySelector('.lg-water1850')?.setAttribute('fill', basemapWater());
   Areas.addLayers('bp-all', 'bp-context-label');
@@ -5930,11 +6082,34 @@ function applyOverlay(k) {
     const f = OSM_FILTER[overlayMode.osm === 'all' ? 'all' : 'paths'];
     map.setFilter('bp-lyr-osm', f); map.setFilter('bp-lyr-osm-hit', f);
   }
-  if (k === 'shoreline' && map.getLayer('bp-lyr-shoreline')) map.setFilter('bp-lyr-shoreline', ['in', ['get', 'survey'], ['literal', shoreShown()]]);
+  if (k === 'shoreline' && map.getLayer('bp-lyr-shoreline')) {
+    // in Mission Bay the 1850–52 and 1853 shores show together, with the marsh between them (v116)
+    const sh = shoreShown(), bay = sh.some(y => MARSH_SURVEYS.includes(y));
+    map.setFilter('bp-lyr-shoreline', ['any', ['in', ['get', 'survey'], ['literal', sh]],
+      ['all', ['literal', bay], ['==', ['get', 'mission_bay'], true], ['in', ['get', 'survey'], ['literal', MARSH_SURVEYS]]],
+      // v122: any marsh area (sf-blocks' marsh_with is the area's two surveys, '|'-joined)
+      ...sh.map(y => ['in', y, ['coalesce', ['get', 'marsh_with'], '']])]);
+  }
   if (k === 'water1850' && map.getLayer('bp-lyr-water1850')) {
     const y = (SHORE_MODE[overlayMode.water1850] || ['1850–52'])[0];
-    map.setFilter('bp-lyr-water1850', ['==', ['get', 'survey'], y]);
+    for (const id of MARSH_LAYERS) if (map.getLayer(id)) map.setFilter(id, ['all', ['literal', MARSH_SURVEYS.includes(y)], id === 'bp-lyr-marsh-water'
+      // the 1853 water in the bay, and (v120) this survey's water outside the bay, drawn instead of the whole water
+      // area so the bay's layers sit side by side: see-through over satellite, stacked they came out nearly solid
+      ? ['any', ['==', ['get', 'kind'], 'water'], ['all', ['==', ['get', 'kind'], 'outside'], ['==', ['get', 'survey'], y]]]
+      : ['==', ['get', 'kind'], 'marsh']]);
+    // the whole water area only when there's no water outside the bay for this survey (1857, or an older sf-blocks)
+    map.setFilter('bp-lyr-water1850', ['all', ['==', ['get', 'survey'], y], ['literal', !(MARSH_SURVEYS.includes(y) && marshOutside.has(y))]]);
+    if (overlayMode.water1850 !== 'off') loadMarsh();
     const lab = $('lg-lyr-water1850')?.lastElementChild; if (lab) lab.textContent = t('lgWaterY', { y });
+  }
+  if (k === 'chart' && map.getSource('chart')) {
+    // one raster source; its tiles follow the chart picked (v120)
+    const c = CHARTS[overlayMode.chart];
+    if (c) { const tiles = chartTiles(overlayMode.chart), src = map.getSource('chart'); if (src.tiles?.[0] !== tiles) src.setTiles([tiles]); }
+    const lab = $('lg-chart-text'); if (lab) lab.textContent = c ? t('lgChart') : '';
+    const pk = document.querySelector('[data-lg-chart]');   // v123: flip between the charts from the key
+    if (pk) pk.innerHTML = Object.entries(CHARTS).map(([ck, cc]) => `<button type="button" data-v="${ck}" aria-pressed="${ck === overlayMode.chart}" title="${esc(t('lgChartY', { y: cc.y }))}">${cc.y}</button>`).join('');
+    map.setPaintProperty('bp-chart', 'raster-opacity', chartOpacity);
   }
   if (k === 'landuse' && map.getLayer('bp-lyr-landuse-fill')) {
     map.setPaintProperty('bp-lyr-landuse-fill', 'fill-color', overlayMode.landuse === 'zoning' ? zoningColor : landuseColor);
@@ -5956,6 +6131,7 @@ function updateOverlays() {
   // one-way arrows: in the map key only from the zoom they draw at
   const ow = map.getLayer('bp-oneway');
   $('lg-oneway').hidden = !(ow && z >= ow.minzoom && map.getLayoutProperty('bp-oneway', 'visibility') !== 'none');
+  updateOneway();
   for (const k of Object.keys(OVERLAYS)) {
     const on = overlayMode[k] !== 'off' && !(OVERLAYS[k].pmtiles && !map.getSource('lyr-' + k)) && !(OVERLAYS[k].tiled && !map.getSource('tl-' + k));
     for (const id of OVERLAYS[k].layers) {
@@ -5968,6 +6144,8 @@ function updateOverlays() {
     const keep = LgKey.overlaysOff.has(k) || (HIST_QUIET.includes(k) && (overlayMode.shoreline !== 'off' || overlayMode.water1850 !== 'off'));
     const li = $('lg-lyr-' + k); if (li) { li.hidden = !showing && !keep; li.classList.toggle('lg-off', overlayMode[k] === 'off'); }
     if (k === 'shoreline') syncShoreKey();
+    if (k === 'water1850') { const y = (SHORE_MODE[overlayMode.water1850] || [])[0]; $('lg-marsh').hidden = !showing || !MARSH_SURVEYS.includes(y) || !marshLoaded; }
+    if (k === 'shoreline') { const bay = showing && shoreShown().some(y => MARSH_SURVEYS.includes(y)); $('lg-marsh-edge').hidden = $('lg-bay-edge').hidden = !bay; }
     if (k === 'muni') {
       // checked only while the numbers are on the map; zoomed out, unchecked and greyed until they can show
       const box = $('lg-muni-nums-check'), inZoom = z >= overlayLabelZoom('muni');
@@ -5983,7 +6161,7 @@ function fetchLayer(k) {
     .catch(err => { delete layerFetches[k]; throw err; });
 }
 async function loadOverlay(k) {
-  if (overlayLoaded.has(k) || OVERLAYS[k].pmtiles || OVERLAYS[k].tiled) return;
+  if (overlayLoaded.has(k) || OVERLAYS[k].pmtiles || OVERLAYS[k].tiled || OVERLAYS[k].raster) return;
   overlayLoaded.add(k);
   try {
     const data = await fetchLayer(k);
@@ -6902,8 +7080,9 @@ function setBizAll(on) {
 // the swatches, in rainbow order (ROYGBIV, then aqua and magenta for contrast, then near-black and white)
 const DROP_SWATCHES = [['#E03131', 'Red'], ['#F76707', 'Orange'], ['#F2B705', 'Yellow'], ['#2B9348', 'Green'], ['#1C7ED6', 'Blue'],
   ['#3F37C9', 'Indigo'], ['#8E44AD', 'Violet'], ['#00B4C5', 'Aqua'], ['#D91BB5', 'Magenta'], ['#1E2340', 'Black'], ['#FFFFFF', 'White']];
-// new files take them in this order, so two files side by side contrast
-const DROP_COLORS = ['#F76707', '#1C7ED6', '#D91BB5', '#2B9348', '#00B4C5', '#E03131', '#8E44AD', '#F2B705', '#3F37C9'];
+// new files take them in this order, so two files side by side contrast. v124: the colors close to a picked street
+// (pink line, amber edge: red, orange, magenta, yellow) and to bike lanes (green) come last
+const DROP_COLORS = ['#1C7ED6', '#8E44AD', '#00B4C5', '#1E2340', '#3F37C9', '#2B9348', '#E03131', '#F76707', '#D91BB5', '#F2B705'];
 // Format (borrowed from Joiner's "Format features"): color by a column (most common values, or five
 // quantile classes for numbers), size, size by a number, style, and label lines from columns
 const DROP_CATS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6'], DROP_OTHER = '#9AA0A6';
@@ -9064,14 +9243,28 @@ const NearbyView = (() => {
     }
     out.innerHTML = `<p class="nb-sum">${esc(t('nbSum', { n: res.rows.length.toLocaleString(), m: total.toLocaleString(), how: res.howLabel }))}</p><p class="muted">${esc(t('nbInTable'))}</p>${btns}`;
   }
+  // v124: while Nearby is open, the busy street layers step aside (back as they were when it closes)
+  const NB_QUIET = ['muni', 'bike', 'slow', 'osm', 'landuse'];
+  let quieted = null;
+  function quiet(onOff) {
+    if (onOff && !quieted) {
+      quieted = NB_QUIET.filter(k => OVERLAYS[k] && overlayMode[k] && overlayMode[k] !== 'off').map(k => [k, overlayMode[k]]);
+      quieted.forEach(([k]) => LgKey.turnOff(k));
+      if (quieted.length) toast(t('nbQuiet'));
+    } else if (!onOff && quieted) {
+      quieted.forEach(([k, v]) => { if (overlayMode[k] === 'off') { LgKey.overlaysOff.delete(k); setOverlay(k, v, false); } });
+      quieted = null; writeHash();
+    }
+  }
   function open(startKey) {
     const p = $('nb-panel'); if (startKey) start = startKey;
+    quiet(true);
     const nt = $('next-toast'); if (nt) nt.hidden = true;
     p.innerHTML = panelHTML(); p.hidden = false; $('nearby-btn').setAttribute('aria-pressed', 'true');
     p.closest('.map-wrap').classList.add('nb-open'); requestAnimationFrame(() => map && map.resize());
     if (res) showOut();
   }
-  function close() { $('nb-panel').hidden = true; $('nearby-btn').setAttribute('aria-pressed', 'false'); showArea(null);
+  function close() { $('nb-panel').hidden = true; $('nearby-btn').setAttribute('aria-pressed', 'false'); showArea(null); quiet(false);
     $('nb-panel').closest('.map-wrap').classList.remove('nb-open'); requestAnimationFrame(() => map && map.resize()); }
   // ---- exports
   const flat = props => Object.fromEntries(Object.entries(props || {}).filter(([k, v]) => !k.startsWith('_') && (v == null || typeof v !== 'object')));
@@ -11045,6 +11238,7 @@ function overlayInfo(e, s) {
   return out;
 }
 function setOverlay(k, v, write = true) {
+  if (v !== 'off' && layerHidden(k)) return;   // v124
   if (k === 'slr') {   // the sea level rise pill: one at a time
     for (const s of SEA_KEYS) if (OVERLAYS[s]) setOverlay(s, s === v ? 'close' : 'off', false);
     syncSlrPill(); if (write) writeHash(); return;
@@ -11085,13 +11279,15 @@ function setupMapMenus() {
     muni: '<svg viewBox="0 0 26 16"><line x1="3" y1="8" x2="23" y2="8" stroke="#D9480F" stroke-opacity=".35" stroke-width="11" stroke-linecap="round"/><rect x="7" y="3.5" width="12" height="9" rx="2.5" fill="#D9480F"/></svg>',
     bike: '<svg viewBox="0 0 26 16"><line x1="2" y1="5" x2="24" y2="5" stroke="#1A7F37" stroke-width="3"/><line x1="2" y1="11" x2="24" y2="11" stroke="#1A7F37" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg>',
     slow: '<svg viewBox="0 0 26 16"><line x1="3" y1="8" x2="23" y2="8" stroke="#2457D6" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 7"/></svg>',
+    osm: '<svg viewBox="0 0 26 16"><line x1="2" y1="6" x2="24" y2="6" stroke="#8A5A2B" stroke-width="2"/><line x1="2" y1="10" x2="24" y2="10" stroke="#8A5A2B" stroke-width="1.6" stroke-dasharray="1.5 2"/></svg>',
     landuse: '<svg viewBox="0 0 26 16"><rect x="1" y="2" width="8" height="12" fill="#E9C845" fill-opacity=".55"/><rect x="9" y="2" width="8" height="12" fill="#F0A04B" fill-opacity=".55"/><rect x="17" y="2" width="8" height="12" fill="#9C6FB6" fill-opacity=".55"/><rect x="1" y="2" width="24" height="12" fill="none" stroke="#8A8478" stroke-width=".6"/></svg>',
     lands: '<svg viewBox="0 0 26 16"><rect x="2" y="2" width="22" height="12" rx="2" fill="#8A5A00" fill-opacity=".12" stroke="#8A5A00" stroke-width="1.2"/></svg>',
     schools: '<svg viewBox="0 0 26 16"><rect x="6" y="1" width="14" height="14" rx="3.5" fill="#8A5A00"/><path d="M9 8.5 L13 5 L17 8.5 V12.5 H9Z" fill="#fff"/></svg>',
     stations: '<svg viewBox="0 0 26 16"><circle cx="7" cy="8" r="6.5" fill="#C92A2A"/><text x="7" y="11" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">F</text><circle cx="19" cy="8" r="6.5" fill="#1E3A8A"/><text x="19" y="11" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">P</text></svg>',
     health: '<svg viewBox="0 0 26 16"><rect x="0.5" y="1.5" width="13" height="13" rx="3" fill="#0B7285"/><text x="7" y="11.5" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">H</text><circle cx="20" cy="8" r="5.5" fill="#0B7285"/><path d="M20 5v6M17 8h6" stroke="#fff" stroke-width="1.8"/></svg>',
-    shoreline: '<svg viewBox="0 0 26 16"><path d="M2 4 C8 6 12 2 24 5" fill="none" stroke="#1C7ED6" stroke-width="1.6"/><path d="M2 8 C8 10 12 6 24 9" fill="none" stroke="#E8590C" stroke-width="1.6"/><path d="M2 12 C8 14 12 10 24 13" fill="none" stroke="#2F9E44" stroke-width="1.6"/></svg>',
+    shoreline: '<svg viewBox="0 0 26 16"><path d="M2 4 C8 6 12 2 24 5" fill="none" stroke="#7048E8" stroke-width="1.6"/><path d="M2 8 C8 10 12 6 24 9" fill="none" stroke="#E8590C" stroke-width="1.6"/><path d="M2 12 C8 14 12 10 24 13" fill="none" stroke="#A61E4D" stroke-width="1.6"/></svg>',
     water1850: '<svg viewBox="0 0 26 16"><rect width="26" height="16" rx="3" fill="#EEECE8"/><path d="M0 16 V7 C6 4 10 10 16 6 S24 8 26 5 V16Z" fill="#A6C8E0"/></svg>',
+    chart: '<svg viewBox="0 0 26 16"><rect width="26" height="16" rx="3" fill="#E9DFC6"/><path d="M0 11 C6 8 10 13 16 9 S24 10 26 8" fill="none" stroke="#8C7A55" stroke-width="1.2"/><path d="M4 3h7M14 5h6M6 13h5" stroke="#B3A27D" stroke-width="1"/></svg>',
     slr: '<svg viewBox="0 0 26 16"><rect x="1" y="2" width="24" height="12" rx="2" fill="#7048E8" fill-opacity=".18" stroke="#7048E8" stroke-width="1"/><path d="M1 10 C7 7 12 12 25 8" fill="none" stroke="#0B7285" stroke-width="1.6"/></svg>',
     slr24: '<svg viewBox="0 0 26 16"><rect x="2" y="2" width="22" height="12" rx="2" fill="#1971C2" fill-opacity=".25" stroke="#1971C2" stroke-width="1.2"/></svg>',
     slr66: '<svg viewBox="0 0 26 16"><rect x="2" y="2" width="22" height="12" rx="2" fill="#7048E8" fill-opacity=".25" stroke="#7048E8" stroke-width="1.2"/></svg>',
@@ -11127,14 +11323,22 @@ function setupMapMenus() {
     <div class="lseg" role="group" aria-label="${esc(t('bm3d'))}">${[['on', 'bm3dOn'], ['off', 'bm3dOff']].map(([v, l]) =>
       `<button type="button" data-flat="${v}" aria-pressed="${(v === 'off') === flatMap}">${esc(t(l))}</button>`).join('')}</div></div>`;
   const slrRow = () => row('slr', [['off', 'lyrOff'], ...SEA_KEYS.filter(s => OVERLAYS[s]).map(s => [s, 'slrBtn' + s.slice(3)])]);
-  const rowFor = k => k === 'basemap' ? basemapRow() : k === 'slr' ? slrRow() : k === 'contours' || k === 'hillshade' ? row(k, [['off', 'lyrOff'], ['on', 'lyrOn']]) : OVERLAYS[k].modes ? row(k, OVERLAYS[k].modes)
+  const chartRow = () => row('chart', OVERLAYS.chart.modes) + `<div class="lyr-row lyr-sub" data-chart-op-row><span></span><label class="chart-op">${esc(t('chartOpacity'))}
+    <input type="range" min="20" max="100" step="5" value="${Math.round(chartOpacity * 100)}" data-chart-op aria-label="${esc(t('chartOpacity'))}"><output>${Math.round(chartOpacity * 100)}%</output></label></div>`;
+  const rowFor = k => k === 'basemap' ? basemapRow() : k === 'slr' ? slrRow() : k === 'chart' ? chartRow() : k === 'contours' || k === 'hillshade' ? row(k, [['off', 'lyrOff'], ['on', 'lyrOn']]) : OVERLAYS[k].modes ? row(k, OVERLAYS[k].modes)
     : row(k, three) + (k === 'lands' ? chipsFold(k, landChips) : k === 'trees' ? chipsFold(k, treeChips()) : k === 'businesses' ? chipsFold(k, bizChips()) : '');
   // in sections; a layer sf-blocks adds later that isn't in one goes at the end
   const listed = new Set([...LAYER_SECTIONS.flatMap(([, ks]) => ks), ...SEA_KEYS]);
-  const sections = [...LAYER_SECTIONS.map(([cap, ks]) => [cap, ks.filter(k => k === 'contours' || k === 'hillshade' || k === 'basemap' || OVERLAYS[k] || (k === 'slr' && SEA_KEYS.some(s => OVERLAYS[s])))]),
+  const sections = [...LAYER_SECTIONS.map(([cap, ks]) => [cap, ks.filter(k => (k === 'contours' || k === 'hillshade' || k === 'basemap' || OVERLAYS[k] || (k === 'slr' && SEA_KEYS.some(s => OVERLAYS[s]))))]),
     ['grpMore', Object.keys(OVERLAYS).filter(k => !listed.has(k))]].filter(([, ks]) => ks.length);
-  setupMapMenusRows = () => { rowsEl.innerHTML = sections.map(([cap, ks]) => `<p class="areas-cap">${esc(t(cap))}</p>` + ks.map(rowFor).join('')).join(''); syncChipCounts(); syncSlrPill(); };
+  setupMapMenusRows = () => { rowsEl.innerHTML = sections.map(([cap, ks]) => [cap, ks.filter(k => !layerHidden(k))]).filter(([, ks]) => ks.length).map(([cap, ks]) => `<p class="areas-cap">${esc(t(cap))}</p>` + ks.map(rowFor).join('')).join(''); syncChipCounts(); syncSlrPill(); };
   setupMapMenusRows();
+  rowsEl.addEventListener('input', e => {
+    if (!('chartOp' in e.target.dataset)) return;
+    chartOpacity = +e.target.value / 100; e.target.nextElementSibling.textContent = e.target.value + '%';
+    try { localStorage.setItem(CHART_OP_KEY, String(chartOpacity)); } catch (err) { }
+    if (map.getLayer('bp-chart')) map.setPaintProperty('bp-chart', 'raster-opacity', chartOpacity);
+  });
   rowsEl.addEventListener('change', e => {
     setTimeout(syncChipCounts);
     if (e.target.dataset.land) setLandCats([...rowsEl.querySelectorAll('[data-land]:checked')].map(i => i.dataset.land));
@@ -11368,7 +11572,17 @@ function hoverSegFromCard(cnn) {
   // the card's nearby area on the map (your files' extent), while hovering it; else the last card clicked
   Drops.showExtent(s || (lastCardCnn != null && state.results.find(r => r.cnn === lastCardCnn)) || null);
 }
-let lastCardCnn = null;
+let lastCardCnn = null, hoverPopup = null;
+// a street's highlight goes when its card does: on phones a tap leaves the map's or the card's hover on, since no
+// mouseleave follows (v115)
+function clearHover(cnn) {
+  if (!mapReady) return;
+  if (cnn != null && lastCardCnn === cnn) lastCardCnn = null;
+  cardHoverCnn = null;
+  map.getSource('hover').setData(EMPTY); map.getSource('preview-int').setData(EMPTY);
+  if (popOwner === 'street' && hoverPopup) { hoverPopup.remove(); popOwner = null; }
+  Drops.showExtent(lastCardCnn != null && state.results.find(r => r.cnn === lastCardCnn) || null);
+}
 // a click on a card: go to it on the map
 function goToCard(s) {
   if (!s) return;
@@ -11508,11 +11722,15 @@ function drawBunting() {
   applyI18n();
   drawBunting();
   if (window.innerWidth <= 860) $('legend').open = false;
+  {   // v124: the street search folds like Copy / Save; remember it
+    const pp = $('pick-panel');
+    try { if (localStorage.getItem('bp-pick-open') === '0') pp.open = false; } catch (e) { }
+    pp.addEventListener('toggle', () => { try { localStorage.setItem('bp-pick-open', pp.open ? '1' : '0'); } catch (e) { } });
+  }
   const appName = SITE.name || 'Block Party';
   if (SITE.pageTitle) document.title = SITE.pageTitle;
   if (SITE.logo) document.querySelector('.brand .logo').src = SITE.logo;
   // features this copy leaves out (SITES): their buttons go
-  if (!feat('ride')) $('ride-btn').closest('.map-toggle').hidden = true;
   $('app-title').title = `${appName} ${_BUILD_VERSION}`;
   SFBlocks.ready.finally(() => { $('app-title').title = `${appName} ${_BUILD_VERSION}${SITE.id !== 'block-party' ? ' (' + SITE.id + ')' : ''} · ${SFBlocks.describe()}`; });
   setupForm();
