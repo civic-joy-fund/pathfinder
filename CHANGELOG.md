@@ -2,6 +2,47 @@
 
 All changes are in `index.html` unless noted. `data/streets.json` and `scripts/build_data.py` are unchanged since v1.
 
+## v131
+
+- **Nearby moved into the sidebar,** as a fold above the cards next to Copy / Save and Import. The ◎ Nearby button on the map opens it there. While the map is full screen and the cards are hidden, Nearby floats on the map as before.
+- **Fixed: Nearby's "Your selected streets (n)" kept its old count** when you picked another street. It now updates as streets come and go.
+- With no files loaded, Nearby starts from your selected streets when you have some, instead of your location.
+- **How near radii:** 50 m, 100 m, 250 m (was 200 m), ¼ mile and ½ mile. A saved 200 m choice becomes 250 m.
+- **Pathfinder's Block Parties 2026 file is the new export** (113 rows, with names, organizations, event dates and matched blocks).
+
+## v130
+
+- **A card's Nearby lists what's ticked in the Nearby panel** (step 3 of #117): your files, plus any of schools, health centers, fire and police, and city land, by the same How near. A file counts until you untick it there.
+- The card shows the current How near and an **Open in Nearby** button, which opens the panel from that street and runs it.
+- **The block's own businesses** (by street address) and **its neighborhood groups** (by Planning neighborhood) are facts about the block, so they stay on the card above Nearby and don't change with How near.
+
+## v129
+
+- **Nearby, less doubled up** (step 2 of #117): How near is set in one place, the Nearby panel. The table shows the current choice with a Change button that opens the panel.
+- When the results go to the table, Copy and the downloads are there, and the panel keeps only Clear. For "near you", which stays in the panel, the panel keeps them.
+
+## v128
+
+- Pathfinder has its own intro: "Learn more about your street, your block, your neighborhood and city. Find San Francisco businesses, trees, bike lanes, street slope, land use, parcels and more!" Block Party's stays as it was.
+
+## v127
+
+- **Cross streets show where they help you pick:** at the ends of streets you found by typing (up to three), and for the one street in focus, the card or block you're pointing at or last clicked. Streets you click on the map no longer all draw their cross streets, which got busy fast.
+- The map key's box is now **Cross streets for all**: tick it to show them for every picked street, as before.
+
+## v126
+
+- **Nearby gives the same answer everywhere.** A block's card, the ◎ Nearby panel and its table now use one rule for "how near" and the same boundary on the map. Before, the panel tested areas at a single point and used a slightly wider "on this block" distance than the cards.
+- **One boundary at a time:** the how-near outline shows for the card, table row or starting place you focus, whenever Nearby is in use: a file is on, or the Nearby panel is open. It goes when Nearby closes.
+- **Curbs turn off under a Coast Survey chart,** since they draw road edges the 1850s didn't have. They come back when the chart goes.
+- **The map key has the basemap's boxes:** Places, Buildings and Addresses, kept in step with the ones in Layers.
+- **Clicking a picked block or corner on the map again removes its card,** instead of leaving an unchecked card and a dashed line.
+- **Closed cards keep their ×,** so you can clear one without opening it.
+
+## v125
+
+- Airtable: a link to a view reads only the fields that view shows, the same as the view's Download CSV, so a "minimal" view comes in minimal. Fields that put rows on the map (wkt / geometry, cnn, latitude / longitude) are read even if the view hides them. Linked records come in as their names (and shapes), not all their fields. A link to a table with no view reads everything, as before.
+
 ## v124
 
 - The street search is a fold, "Pick a street, intersection or place", like Copy / Save and Import. It starts open and remembers if you close it.
