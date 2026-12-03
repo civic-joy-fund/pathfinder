@@ -2,6 +2,25 @@
 
 All changes are in `index.html` unless noted. `data/streets.json` and `scripts/build_data.py` are unchanged since v1.
 
+## v149
+
+- **Rows at the same place get a count badge**, like Matcher's: a dark circle with how many, beside the point or at the middle of the line or area, when two or more rows in a file have the same location (Civic Center, Grant Ave in Chinatown). It follows the file's on / off.
+
+## v148
+
+- **Closest draws lines on the map:** a dashed line in the list's color from the nearest point of the starting place to each match, with the distance on it, and the map fits them all. Opening one starting place in the table shows only its lines.
+- **Find nearby turns dark while its results show**, like Closest; whichever made the results on screen is the dark one.
+
+## v147
+
+- **Closed cards show their file rows too:** one line each under the street, with the row's title, then its name and organization, edged in the file's color.
+- **Sidebar order:** Import comes first, then the file buttons (Pathfinder's Show / Showing buttons), then Copy / Save.
+- **File buttons have a dot in their file's color** (magenta, aqua and yellow in Pathfinder).
+
+## v146
+
+- **A file's row on a card shows just who it is:** its Name and Organization, by their short names (Pathfinder's files map their long form questions to these). Empty answers like "NA" are left out. The other fields stay in the table and in downloads. Files with no name or organization column still show all their fields, folded, as before.
+
 ## v145
 
 - **Opening Nearby folds the street search and moves Nearby to the top of the sidebar.** Closing Nearby puts it back where it was and opens the search again if it was open before.
