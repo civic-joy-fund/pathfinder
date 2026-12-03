@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: v134 -->
+<!-- build: v140 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -98,7 +98,7 @@ button, input { font: inherit; color: inherit; }
 .map-toggle .badge[hidden] { display: none; }
 .map-toggle[hidden] { display: none !important; }
 /* zoom level, under the map's zoom buttons */
-.zoom-read { position: absolute; top: 118px; right: 10px; z-index: 2; min-width: 29px; padding: 2px 4px; text-align: center; font-size: 11px; font-weight: 700;
+.zoom-read { position: relative; clear: both; float: right; min-width: 29px; padding: 2px 4px; text-align: center; font-size: 11px; font-weight: 700;
   font-variant-numeric: tabular-nums; color: var(--ink-soft); background: rgba(255,255,255,.85); border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); pointer-events: none; }
 .quiet-count { font-size: 14px; color: var(--ink); font-weight: 700; margin: 0; }
 .lyr-row { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 8px; padding: 4px 0; }
@@ -478,7 +478,7 @@ td.tbl-num { text-align: right; font-variant-numeric: tabular-nums; }
 .bp-ctl #ctl-3d[aria-pressed="true"] { background: #1E2340; color: #fff; }
 @media (max-width: 860px) {
   .mob-only { display: flex !important; }
-  .map-ui > .map-toggle:not(.keep), .map-ui > #focus-wrap, .map-ui > .zoom-read { display: none; }
+  .map-ui > .map-toggle:not(.keep), .map-ui > #focus-wrap, .zoom-read { display: none; }
   .map-ui.more-open > .map-toggle:not(.keep), .map-ui.more-open > #focus-wrap { display: flex; }
   .map-ui.more-open { background: rgba(255,255,255,.92); border-radius: 18px; padding: 8px; margin: -8px; right: 48px; box-shadow: 0 4px 16px rgba(30,35,64,.18); }
   /* Focus stays in sight while it's on */
@@ -693,7 +693,7 @@ summary::marker { font-size: 1.15em; }
 .seg-sum .sw-next { align-self: center; }
 /* v133: How near and Find on one line; Look for folds */
 .nb-howrow { display: flex; gap: 8px; align-items: center; } .nb-howrow select { flex: 1; min-width: 0; } .nb-howrow .btn { flex: none; }
-.nb-look > summary { cursor: pointer; list-style: revert; } .nb-look .nb-picked { font-size: 12.5px; color: #4A5072; font-weight: 400; }
+.nb-look > summary { cursor: pointer; list-style: revert; } .nb-layers { margin-top: 8px; } .nb-layers > summary .nb-grp { display: inline; } .nb-look .nb-picked { font-size: 12.5px; color: #4A5072; font-weight: 400; }
 .site-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; } .site-btn[aria-pressed="true"] { background: #1E2340; color: #fff; border-color: #1E2340; }   /* v133 */
 .near-how { font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; margin-right: auto; }   /* v130 */
 .near-pick { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; }
@@ -785,6 +785,7 @@ li.seg[tabindex]:focus-visible { outline: 3px solid #1C7ED6; outline-offset: 2px
 .ride-bar .rb-note { display: flex; gap: 6px; } .ride-bar .rb-note input { flex: 1; font: inherit; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; }
 .ride-bar .rb-note[hidden] { display: none; }
 .ride-bar .btn.small { font-size: 14px; padding: 6px 12px; }
+.ride-bar .btn[aria-pressed="true"] { background: #111; color: #fff; border-color: #111; }
 .ride-bar .rb-react { display: flex; gap: 8px; align-items: center; }
 .ride-bar .rb-emoji { font-size: 34px; line-height: 1; width: 64px; height: 64px; border-radius: 16px; border: 2px solid var(--ink); background: #fff; cursor: pointer; flex: none; }
 .ride-bar .rb-emoji:active { transform: scale(.94); background: #FFF3C4; }
@@ -806,6 +807,7 @@ li.seg[tabindex]:focus-visible { outline: 3px solid #1C7ED6; outline-offset: 2px
 .src-wrap { margin: 4px 0 8px; } .src-wrap[hidden] { display: none; } .src-wrap[open] > :not(summary) { margin-top: 4px; } .src-wrap > summary { cursor: pointer; }
 .src-lab { font-weight: 700; font-size: 13px; }
 .src-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; } .src-seg button { white-space: normal; line-height: 1.15; padding: 6px 4px; font-size: 12.5px; }
+.osm-ids { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; } .osm-ids a { text-decoration: none; } .osm-pop .osm-ids { margin: 4px 0 2px; }
 .lg-src-li:has(> ul[hidden]) { display: none; } .lg-src { list-style: none; margin: 2px 0 4px; padding: 0 0 0 4px; border-left: 2px solid var(--line); }
 #toast.working { display: flex; align-items: center; gap: 10px; } #toast .spin { width: 16px; height: 16px; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; animation: bp-spin .8s linear infinite; flex: none; }
 @keyframes bp-spin { to { transform: rotate(360deg); } }
@@ -1076,6 +1078,8 @@ li.seg[tabindex]:focus-visible { outline: 3px solid #1C7ED6; outline-offset: 2px
       <ul>
         <li><span class="sw"><svg viewBox="0 0 24 12"><line x1="3" y1="6" x2="21" y2="6" stroke="#FFC53D" stroke-width="10" stroke-linecap="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="#FF3D7F" stroke-width="5" stroke-linecap="round"/></svg><svg viewBox="0 0 16 16" class="dot"><circle cx="8" cy="8" r="7.5" fill="#FFC53D"/><circle cx="8" cy="8" r="4.5" fill="#FF3D7F"/><circle cx="8" cy="8" r="1.8" fill="#fff"/></svg></span><span data-i18n="lgChecked">Your blocks / intersections</span></li>
         <li class="lg-src-li"><ul id="lg-src" class="lg-src" hidden></ul></li>
+        <li id="lg-part" hidden><span class="sw"><svg viewBox="0 0 24 12"><line x1="2" y1="6" x2="22" y2="6" stroke="#378ADD" stroke-width="8"/><line x1="12" y1="6" x2="22" y2="6" stroke="#fff" stroke-width="8" stroke-opacity=".82"/><line x1="12" y1="6" x2="22" y2="6" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="2 2"/><circle cx="12" cy="6" r="2.6" fill="#fff" stroke="#378ADD" stroke-width="1.4"/></svg></span><span data-i18n="lgPart">Part of a street not ridden</span></li>
+        <li id="lg-trace" hidden><span class="sw"><svg viewBox="0 0 24 12"><line x1="3" y1="6" x2="21" y2="6" stroke="#fff" stroke-width="6" stroke-linecap="round"/><line x1="4" y1="6" x2="20" y2="6" stroke="#14213D" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 4.4"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span><span data-i18n="lgTrace">GPS trace</span> <small class="muted"></small></span></li>
         <li><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#6D4AF5" stroke-width="4" stroke-dasharray="6 4"/></svg><svg viewBox="0 0 16 16" class="dot"><circle cx="8" cy="8" r="6" fill="#fff" stroke="#6D4AF5" stroke-width="2" stroke-dasharray="3 2.5"/><circle cx="8" cy="8" r="2" fill="#6D4AF5"/></svg></span><span data-i18n="lgUnchecked">Matches</span></li>
         <li><span class="sw lg-halo"><svg viewBox="0 0 24 12"><line x1="3" y1="6" x2="21" y2="6" stroke="#fff" stroke-width="10" stroke-linecap="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="#6D4AF5" stroke-width="5" stroke-linecap="round"/></svg><svg viewBox="0 0 16 16" class="dot"><circle cx="8" cy="8" r="7" fill="#fff"/><circle cx="8" cy="8" r="5" fill="#6D4AF5"/></svg></span><span data-i18n="lgPreview">Preview</span></li>
         <li><label class="lg-toggle" data-i18n-title="lgCrossTitle" title="Show cross streets after you choose a block"><span class="sw"><svg viewBox="0 0 24 12"><line x1="1" y1="6" x2="23" y2="6" stroke="#0EA5C6" stroke-width="4"/></svg><svg viewBox="0 0 16 16" class="dot"></svg></span><span data-i18n="lgCross">Cross streets</span><input autocomplete="off" type="checkbox" id="lg-cross" checked></label></li>
@@ -1453,7 +1457,7 @@ window.GoogleDrive = (() => {
 
 </script>
 <script>
-const _BUILD_VERSION = 'v134';
+const _BUILD_VERSION = 'v140';
 // airmapper-lib (burritojustice/airmapper-lib), shared with Airmapper: how a row picks its shape, CNNs or
 // lat / lon (geometryOf), and the switch from dots to shapes by zoom (autoZoom). Pinned to a commit, with
 // the same commit in vendor/airmapper-lib.js for when jsDelivr can't be reached.
@@ -1608,13 +1612,13 @@ const I18N = {
     bmMap: 'Map', bmSat: 'Sat',
     lgCrossTitle: 'Cross streets show for streets you type (up to three). Tick to show them for every street, clicked ones too',
     legend: 'Map key', lgChecked: 'Your streets / intersections', lgCross: 'Cross streets for all', lgUnchecked: 'Matches',
-    lgPreview: 'Preview', lgStreet: 'Your whole street', lgEnds: 'Corners', lgOther: 'Other streets',
+    lgPreview: 'Preview', lgTrace: 'GPS trace', lgPart: 'Part of a street not ridden', ridPart: 'Ridden {ranges} m of {len} m', ridPartRow: 'Ridden', lgStreet: 'Your whole street', lgEnds: 'Corners', lgOther: 'Other streets',
     lgHint: 'Tap any street or corner to add it.',
     modeInt: 'Intersection', intLabel: 'Cross street', meetsN: 'meets {n} times', and: 'and',
     intKind: 'Intersection', streetsHere: 'Streets here', elevation: 'Elevation',
     legsTitle: 'Blocks leading into it', legsHint: 'Check any you’re closing too.', sideTag: '{side} side', removeCard: 'Remove from list',
     copyCsv: 'Copy as CSV', copyJson: 'Copy as JSON', copyLink: 'Copy link',
-    copiedCsv: 'Copied as CSV', copiedJson: 'Copied as JSON', copiedLink: 'Link copied', copiedCnn: 'Copied CNN {cnn}',
+    copiedCsv: 'Copied as CSV', copiedJson: 'Copied as JSON', copiedLink: 'Link copied', copiedCnn: 'Copied CNN {cnn}', copiedId: 'Copied {id}', copyOsmId: 'Copy this OpenStreetMap id', osmWay: 'way', osmNode: 'node', osmIdRow: 'OpenStreetMap', osmAdded: 'Added to your selection', osmRemoved: 'Taken out of your selection',
     noMatch: 'No streets match “{q}”',
     ftAway: 'about {ft} ft',
     blocksTouching: '{street} and {cross}',
@@ -1681,7 +1685,7 @@ const I18N = {
     lu_RESIDENT: 'Residential', lu_MIXRES: 'Mixed residential', lu_MIXED: 'Mixed, no housing', 'lu_RETAIL/ENT': 'Retail and entertainment',
     lu_MIPS: 'Office', lu_CIE: 'Cultural, institutional, education', lu_MED: 'Medical', lu_VISITOR: 'Hotels', lu_PDR: 'Industrial (PDR)',
     lu_OPENSPACE: 'Open space', lu_VACANT: 'Vacant (unverified)', lu_none: 'No land use data',
-    parcelLot: 'Lot {lot}', homesN: '{n} homes', homes1: '1 home', zoningRow: 'Zoning', parcelsRow: 'Parcels', landuseRow: 'Land use',
+    parcelLot: 'Lot {lot}', homesN: '{n} homes', homes1: '1 home', zoningRow: 'Zoning', parcelsRow: 'Parcels', landuseRow: 'Land use', luParcelsRow: 'Land use / parcels', luMostly: 'Mostly {use}',
     lotsHomes: '{lots} lots, {homes} homes', lotsOnly: '{lots} lots', landuseNote: 'Land use: SF Planning, 2023. Lots on both sides of the block.',
     land_school: 'Schools', land_park: 'Parks', land_fire: 'Fire', land_police: 'Police', land_health: 'Health',
     land_openspace: 'Open space', land_port: 'Port', land_library: 'Library', land_mta: 'MTA', land_works: 'Public Works',
@@ -1711,7 +1715,7 @@ const I18N = {
     dropZone: 'Drop a CSV or GeoJSON to add it as a layer', dropCount: '{n} on the map', dropSkipped: '{n} without a location', dropRemove: 'Remove this file',
     dropAdded: 'Added {name}: {n} on the map', dropAddedSkip: 'Added {name}: {n} on the map, {k} rows without a location', dropBad: "Couldn't read {name}",
     dropNone: 'No locations in {name}: it needs lat/lon columns, WKT, a CNN column, or GeoJSON', dropYours: 'your file', dropUnnamed: '(no name)',
-    nearbyBtn: '◎ Nearby', nbStart: 'Start from', nbLookFor: 'Look for', nbHow: 'How near', nbFind: 'Find nearby', nbLayers: "Block Party's layers",
+    nearbyBtn: '◎ Nearby', nbStart: 'Start from', nbLookFor: 'Look for', nbHow: 'How near', nbFind: 'Find nearby', nbLayers: 'City layers',
     nbNearMe: 'Near me (your location)', nbStreetsN: 'Your selected streets ({n})', nbNoFiles: 'Add a file (Layers ▾) to look for your own lists.', nbByHood: 'by neighborhood',
     nbStorefronts: 'storefronts', nbAllRegs: 'all registrations', nbYou: 'You', nbYourStreets: 'Your streets', nbWorking: 'Matching {n} of {total}…',
     nbSum: '{n} places · {m} matches · {how}', nbInTable: 'The table lists them, with Copy and downloads. Open a row to see its matches; the map rings them.', nbChange: 'Change', nbPickedNone: 'nothing ticked', nbPickedN: '{first} and {n} more', nbSideHint: 'What\'s near your streets or your files', nbOpenHere: 'Open in Nearby', nbNearYou: 'Near you · {how}', nbNearOne: 'Near {name} · {how}',
@@ -1785,7 +1789,7 @@ const I18N = {
     rideOn_street: 'City street', rideOn_lane: 'Bike lane', rideOnSfmta: 'SFMTA {kind}', bk_1: 'bike path', bk_2: 'bike lane', bk_3: 'bike route', bk_4: 'separated bikeway', rideOn_bike: 'SFMTA bike path', rideOnOsm: 'OSM {kind}', rideUp: 'Thumbs up for this street', rideDown: 'Thumbs down for this street', rideMarked: '{e} on {name}', rideLost: '◎ Not following you · tap to follow', saveTabMarks: 'marks', rideTitle: 'Ride: add the streets you ride along', rideLive: 'Riding', rideLiveTitle: 'Riding: tap for the ride controls',
     rideRiding: 'Riding', ridePaused: 'Paused', rideCount: '{n} streets · {km} km', rideNoStreet: 'Looking for your street…',
     rideAdd: '＋ Add this street', rideDrop: '− Take it off', rideNote: 'Note', rideNotePh: 'A note for this street', rideNoteSave: 'Save',
-    rideFollow: 'Follow me', ridePause: 'Pause', rideResume: 'Resume', rideStop: 'Stop',
+    rideFollow: 'Follow me', rideHeading: '➤ Heading up', rideHeadingTitle: 'Turn the map so the way you’re going is up (the compass turns north back up)', ridePause: 'Pause', rideResume: 'Resume', rideStop: 'Stop',
     rideAdded: 'Added {name} ({n})', rideNoted: 'Note saved on {name}',
     rideNoGeo: 'This browser can’t share your location.', rideDenied: 'Location is off for this page. Allow it in your browser’s settings to ride.', rideNoFix: 'Waiting for a location fix…',
     rideResumeAsk: 'A ride with {n} streets was still going. Carry on?', rideTitleList: 'Your ride', noteRow: 'Note',
@@ -2875,7 +2879,7 @@ function startOver({ keepView = false } = {}) {
   try { SelAreas.reset(); } catch (e) { }   // not there yet while the page starts
   clearPicked();
   state.route = false;
-  try { Focus.set(null); clearQuiet(); SaveTo.setCurrent(null); Ride.clearTrace(); } catch (e) { }
+  try { Focus.set(null); clearQuiet(); SaveTo.setCurrent(null); Ride.clearTrace(); RideParts.clear(); } catch (e) { }
   render(); writeHash();
   if (!keepView) resetView();
 }
@@ -3112,10 +3116,20 @@ function srcTag(s) {
   if (s.pk === 'osm') return t('tag_osm', { name: s.name && s.name !== t('piece_osm') ? s.name : t('piece_osm') });
   return t(s.pk === 'ride' ? 'tag_ride_piece' : 'tag_' + s.pk);
 }
+// an OSM piece's id is "w<way>:n<node>-n<node>" (the way, and the two nodes it runs between); older ones "w<way>"
+const osmParts = id => { const m = String(id || '').match(/^w(\d+)(?::n(\d+)-n(\d+))?/); return m ? { way: m[1], nodes: m[2] ? [m[2], m[3]] : [] } : null; };
+// the ids as copy chips and links to openstreetmap.org (cards and the click popup)
+function osmIdsHTML(id) {
+  const o = osmParts(id); if (!o) return '';
+  const chip = (v, label) => `<button type="button" class="cnn-chip" data-copy="${esc(v)}" data-copy-what="osm" title="${esc(t('copyOsmId'))}"><small>${label}</small>${esc(v)}</button>`;
+  const link = (kind, v) => `<a href="https://www.openstreetmap.org/${kind}/${v}" target="_blank" rel="noopener">↗</a>`;
+  return `<span class="osm-ids">${chip(String(id), 'OSM')} ${chip(o.way, t('osmWay'))} ${link('way', o.way)}${o.nodes.map(n => ` ${chip(n, t('osmNode'))} ${link('node', n)}`).join('')}</span>`;
+}
 function srcTipHTML(s) {
   const k = SrcStyle.srcOf(s), sw = `<i class="src-dot" style="background:${SrcStyle.EDGE[k] || '#888'}"></i>`;
   const name = isPiece(s) ? (s.name || t('piece_' + s.pk)) : P(s.street), ends = [s.f, s.t].filter(Boolean).map(P).join(' – ');
-  return `<div class="src-tip">${sw}<b>${esc(srcTag(s))}</b><br>${esc(name)}${ends ? `<br><small>${esc(ends)}</small>` : ''}<br><small>${esc(fmtFt(s.len || 0))} ft · ${esc(t('src_' + k))}</small></div>`;
+  const osm = s.osm && osmParts(s.osm), part = !isPiece(s) && RideParts.text(s);
+  return `<div class="src-tip">${sw}<b>${esc(srcTag(s))}</b><br>${esc(name)}${ends ? `<br><small>${esc(ends)}</small>` : ''}<br><small>${esc(fmtFt(s.len || 0))} ft · ${esc(t('src_' + k))}</small>${part ? `<br><small>${esc(part)}</small>` : ''}${osm ? `<br><small>${esc(t('osmWay'))} ${esc(osm.way)}${osm.nodes.length ? ` · ${esc(t('osmNode'))} ${esc(osm.nodes.join('–'))}` : ''}</small>` : ''}</div>`;
 }
 const Pieces = (() => {
   const SNAP_M = 12, NEAR_M = 40, KXm = 111320 * Math.cos(37.76 * Math.PI / 180), KYm = 110540;
@@ -3210,6 +3224,7 @@ const Pieces = (() => {
       <dt>${esc(t('pieceKindRow'))}</dt><dd>${esc(kind)} · <small class="muted">${esc(t('pieceNotCity'))}</small></dd>
       <dt>${esc(t('pieceEnds'))}</dt><dd>${esc(ends(s))}</dd>
       ${s.src ? `<dt>${esc(t('pieceFrom'))}</dt><dd>${esc(s.src)}</dd>` : ''}
+      ${s.osm ? `<dt>${esc(t('osmIdRow'))}</dt><dd>${osmIdsHTML(s.osm)}</dd>` : ''}
       <dt>${esc(t('length'))}</dt><dd>${esc(t('ft', { n: fmtFt(s.len) }))} · <a href="${esc(streetViewUrl(s))}" target="_blank" rel="noopener" class="sv-link">${esc(t('streetView'))}</a></dd>
       <dt>${esc(t('slope'))}</dt><dd data-slope="${s.cnn}">${slopeHTML(s)}</dd>
     </dl>
@@ -3270,12 +3285,15 @@ const Pieces = (() => {
   function hashOf(list) {
     const pcs = [], toks = list.map(o => { if (!isPiece(o)) return String(o.cnn);
       if (o.pk === 'connector' && o.coords.length === 2 && typeof o.fn === 'number' && typeof o.tn === 'number') return `x:${o.fn}-${o.tn}`;
-      pcs.push([o.pk, o.name === t('piece_' + o.pk) ? '' : encodeURIComponent(o.name).replace(/!/g, '%21'), polyEnc(simplify(o.coords, 0.5), 6)].join('!')); return 'p' + (pcs.length - 1); });
+      pcs.push([o.pk, o.name === t('piece_' + o.pk) ? '' : encodeURIComponent(o.name).replace(/!/g, '%21'), polyEnc(simplify(o.coords, 0.5), 6), ...(o.osm ? [o.osm] : [])].join('!')); return 'p' + (pcs.length - 1); });
     return { cnn: toks.join(','), pc: pcs.length ? encodeURIComponent(pcs.join(';')) : '' };
   }
   function fromHash(pc, prec = 6) {
-    return (pc || '').split(';').filter(Boolean).map(x => { const [k, n, l] = x.split('!');
-      try { return make({ kind: k, name: decodeURIComponent(n || ''), coords: polyDec(l || '', prec) }); } catch (e) { return null; } });
+    return (pc || '').split(';').filter(Boolean).map(x => { const [k, n, l, id] = x.split('!');
+      try { const pc = make({ kind: k, name: decodeURIComponent(n || ''), coords: polyDec(l || '', prec) });
+        // an OSM piece's id (v137 links); clicking the path again then takes it out
+        if (pc && id && osmParts(id)) { pc.osm = id; if (k === 'osm') pc.fkey = 'osm:' + id; }
+        return pc; } catch (e) { return null; } });
   }
   // OpenStreetMap: a piece's whole line from sf-blocks' gap files (keyed by way id % 16), since a tile's copy is
   // cut at the tile's edge. coords are ×1e6, the first point then differences.
@@ -3301,9 +3319,9 @@ const Pieces = (() => {
   }
   async function toggleOsm(id, props, fallback) {
     const k = 'osm:' + id, have = state.results.filter(r => r.fkey === k);
-    if (have.length) { state.results = state.results.filter(r => r.fkey !== k); have.forEach(r => state.checked.delete(r.cnn)); render(); writeHash(); return; }
-    const pc = await osmPiece(id, props, fallback); if (!pc) return;
-    add(pc, true); render(); writeHash(); toast(t('pieceAdded', { name: pc.name, ft: fmtFt(pc.len) }));
+    if (have.length) { state.results = state.results.filter(r => r.fkey !== k); have.forEach(r => state.checked.delete(r.cnn)); render(); writeHash(); return false; }
+    const pc = await osmPiece(id, props, fallback); if (!pc) return false;
+    add(pc, true); render(); writeHash(); return true;
   }
   // the bike network's paths that have no CNN (park paths and the like) go in as pieces
   const bikeKey = f => 'bike:' + f.geometry.coordinates.slice(0, 2).flat().map(v => v.toFixed(5)).join(',');
@@ -3452,25 +3470,106 @@ const Busy = (() => {
 // the picked streets as pieces that touch (share a corner); between pieces, the shortest hop from a loose end
 // of one to a loose end of another, joined greedily into one chain. For long routes with a missing link.
 const GAP_MAX_M = 150;
+/* ---------- Streets ridden only in part (v139) ----------
+   A ride that stops, turns around, or leaves a street for a path partway covers only part of it. For those
+   streets this keeps the stretches ridden, in meters along the street from its from-corner ([[lo, hi], …],
+   snapped to a corner within PART_END_M). Streets ridden end to end aren't listed. Used by route gaps (the
+   street ends where you left it), lengths, route polylines, links (rs=<cnn>:<lo>-<hi>), saved rows
+   (ride_part, ride_m), cards, the hover tip, and the map (the part not ridden is washed out). */
+const RideParts = (() => {
+  const m = new Map(), PART_END_M = 25;
+  const KX = 111320 * Math.cos(37.76 * Math.PI / 180), KY = 110540;
+  const cum = c => { const L = [0]; for (let i = 1; i < c.length; i++) L.push(L[i - 1] + Math.hypot((c[i][0] - c[i - 1][0]) * KX, (c[i][1] - c[i - 1][1]) * KY)); return L; };
+  // the line between two fractions of its length, and the point at one
+  function cut(c, f0, f1) {
+    const L = cum(c), T = L[L.length - 1] || 1, a = Math.max(0, f0) * T, b = Math.min(1, f1) * T;
+    const at = d => { let i = 1; while (i < L.length - 1 && L[i] < d) i++; const u = Math.max(0, Math.min(1, (d - L[i - 1]) / ((L[i] - L[i - 1]) || 1)));
+      return [c[i - 1][0] + u * (c[i][0] - c[i - 1][0]), c[i - 1][1] + u * (c[i][1] - c[i - 1][1])]; };
+    const out = [at(a)]; for (let i = 1; i < c.length - 1; i++) if (L[i] > a && L[i] < b) out.push(c[i]); out.push(at(b));
+    return out;
+  }
+  const pointAt = (c, f) => cut(c, f, f)[0];
+  const lenOf = s => s.len || 0;
+  // tidy a list of stretches: snapped to the corners, merged, rounded; null when it covers the whole street
+  function norm(s, ranges) {
+    const L = lenOf(s); if (!L || !ranges || !ranges.length) return null;
+    const r = ranges.map(([a, b]) => [Math.max(0, Math.min(a, b)), Math.min(L, Math.max(a, b))]).sort((x, y) => x[0] - y[0]);
+    const out = []; for (const x of r) { const last = out[out.length - 1]; if (last && x[0] <= last[1] + 1) last[1] = Math.max(last[1], x[1]); else out.push(x.slice()); }
+    if (out[0][0] <= PART_END_M) out[0][0] = 0;
+    const z = out[out.length - 1]; if (z[1] >= L - PART_END_M) z[1] = L;
+    const rr = out.map(([a, b]) => [Math.round(a), Math.round(b)]).filter(([a, b]) => b > a);
+    if (!rr.length || (rr.length === 1 && rr[0][0] === 0 && rr[0][1] >= Math.round(L))) return null;
+    return rr;
+  }
+  // true when the stretches changed
+  function set(cnn, ranges) {
+    const s = Logic.db && Logic.db.byCnn.get(+cnn), r = s ? norm(s, ranges) : null;
+    const before = JSON.stringify(m.get(+cnn) || null);
+    if (r) m.set(+cnn, r); else m.delete(+cnn);
+    return before !== JSON.stringify(r);
+  }
+  const get = cnn => m.get(+cnn) || null;
+  const outer = s => { const r = s && !isPiece(s) && get(s.cnn); return r ? [r[0][0], r[r.length - 1][1]] : null; };
+  // where a street's route ends are: its corner, or the point where you left it, with a stand-in corner id there
+  function ends(s) {
+    const o = outer(s), c = s.coords, L = lenOf(s);
+    if (!o || !c || c.length < 2 || !L) return { fn: s.fn, tn: s.tn, p0: c ? c[0] : null, p1: c ? c[c.length - 1] : null };
+    return { fn: o[0] > 0 ? `${s.cnn}@${o[0]}` : s.fn, tn: o[1] < Math.round(L) ? `${s.cnn}@${o[1]}` : s.tn,
+      p0: o[0] > 0 ? pointAt(c, o[0] / L) : c[0], p1: o[1] < Math.round(L) ? pointAt(c, o[1] / L) : c[c.length - 1] };
+  }
+  const coords = s => { const o = outer(s); return o && s.coords ? cut(s.coords, o[0] / lenOf(s), o[1] / lenOf(s)) : s.coords; };
+  const len = s => { const r = s && !isPiece(s) && get(s.cnn); return r ? r.reduce((a, [x, y]) => a + (y - x), 0) : (s.len || 0); };
+  const text = s => { const r = s && !isPiece(s) && get(s.cnn); return r ? t('ridPart', { ranges: r.map(([a, b]) => `${a}–${b}`).join(', '), len: Math.round(lenOf(s)) }) : ''; };
+  // links and saved rows: "0-150", or "0-80+220-300" for two stretches
+  const enc = r => r.map(([a, b]) => `${a}-${b}`).join('+');
+  const dec = str => String(str || '').split('+').map(x => x.split('-').map(Number)).filter(x => x.length === 2 && x.every(isFinite));
+  const token = cnn => { const r = get(cnn); return r ? `${cnn}:${enc(r)}` : String(cnn); };
+  function load(tokens) { m.clear(); for (const k of tokens) { const [c, r] = String(k).split(':'); if (r) set(+c, dec(r)); } }
+  // the map: the part of each checked street that wasn't ridden, washed out, and the points where you left it
+  function draw() {
+    if (typeof map === 'undefined' || !mapReady) return;
+    if (!map.getSource('ride-parts')) {
+      map.addSource('ride-parts', { type: 'geojson', data: fc([]) });
+      map.addLayer({ id: 'bp-part-off', type: 'line', source: 'ride-parts', filter: ['==', ['get', 'part'], 'off'], layout: { 'line-cap': 'butt', 'line-join': 'round' },
+        paint: { 'line-color': '#fff', 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 11, 18, 26], 'line-opacity': 0.82 } });
+      map.addLayer({ id: 'bp-part-off-dash', type: 'line', source: 'ride-parts', filter: ['==', ['get', 'part'], 'off'], paint: { 'line-color': '#378ADD', 'line-width': 2, 'line-dasharray': [2, 2] } });
+      map.addLayer({ id: 'bp-part-cut', type: 'circle', source: 'ride-parts', filter: ['==', ['get', 'part'], 'cut'], paint: { 'circle-radius': 5, 'circle-color': '#fff', 'circle-stroke-color': '#378ADD', 'circle-stroke-width': 2.5 } });
+      arrangeLayers();
+    }
+    const f = [];
+    for (const [cnn, r] of m) {
+      const s = Logic.db.byCnn.get(cnn); if (!s || !s.coords || !state.checked.has(cnn) || !state.results.some(x => x.cnn === cnn)) continue;
+      const L = lenOf(s); let at = 0;
+      for (const [a, b] of [...r, [L, L]]) { if (a - at > 1) f.push({ type: 'Feature', properties: { part: 'off', cnn }, geometry: { type: 'LineString', coordinates: cut(s.coords, at / L, a / L) } }); at = Math.max(at, b); }
+      for (const [a, b] of r) for (const d of [a, b]) if (d > 0 && d < Math.round(L)) f.push({ type: 'Feature', properties: { part: 'cut', cnn }, geometry: { type: 'Point', coordinates: pointAt(s.coords, d / L) } });
+    }
+    map.getSource('ride-parts').setData(fc(f));
+    const k = $('lg-part'); if (k) k.hidden = !f.length;
+  }
+  return { set, get, ends, coords, len, text, token, load, draw, dec, enc, clear: () => m.clear(), PART_END_M };
+})();
 function routeGaps() {
   const segs = state.results.filter(s => !isInt(s) && state.checked.has(s.cnn) && s.coords);
   if (!state.route || segs.length < 2) return [];
   const par = new Map(), find = a => { while (par.has(a) && par.get(a) !== a) a = par.get(a); return a; };
   const join = (a, b) => { par.set(a, find(a)); par.set(b, find(b)); par.set(find(a), find(b)); };
-  for (const s of segs) join(s.fn, s.tn);
-  // a piece's end meets a picked street that ends within 12 m of it (corners can be a few meters apart)
-  const KXj = 111320 * Math.cos(37.76 * Math.PI / 180), KYj = 110540, endPt = (s, n) => n === s.fn ? s.coords[0] : s.coords[s.coords.length - 1];
-  for (const pc of segs.filter(isPiece)) for (const n of [pc.fn, pc.tn]) { const a = endPt(pc, n);
-    for (const o of segs) if (o !== pc) for (const m of [o.fn, o.tn]) { const b = endPt(o, m); if (Math.hypot((a[0] - b[0]) * KXj, (a[1] - b[1]) * KYj) <= 12) join(n, m); } }
-  const use = new Map(); for (const s of segs) for (const n of [s.fn, s.tn]) use.set(n, (use.get(n) || 0) + 1);
+  // a street ridden only in part ends where you left it (RideParts, v139), with a stand-in corner there
+  const E = new Map(segs.map(s => [s, RideParts.ends(s)]));
+  for (const s of segs) join(E.get(s).fn, E.get(s).tn);
+  // a piece's end (or a street's mid-block end) meets a street or piece that ends within 12 m of it (corners can be a few meters apart)
+  const KXj = 111320 * Math.cos(37.76 * Math.PI / 180), KYj = 110540, endPt = (s, n) => n === E.get(s).fn ? E.get(s).p0 : E.get(s).p1;
+  const loose = s => isPiece(s) || /@/.test(E.get(s).fn) || /@/.test(E.get(s).tn);
+  for (const pc of segs.filter(loose)) for (const n of [E.get(pc).fn, E.get(pc).tn]) { const a = endPt(pc, n);
+    for (const o of segs) if (o !== pc) for (const m of [E.get(o).fn, E.get(o).tn]) { const b = endPt(o, m); if (Math.hypot((a[0] - b[0]) * KXj, (a[1] - b[1]) * KYj) <= 12) join(n, m); } }
+  const use = new Map(); for (const s of segs) for (const n of [E.get(s).fn, E.get(s).tn]) use.set(n, (use.get(n) || 0) + 1);
   const ends = [];
-  for (const s of segs) { if (use.get(s.fn) === 1) ends.push({ n: s.fn, p: s.coords[0], s }); if (use.get(s.tn) === 1) ends.push({ n: s.tn, p: s.coords[s.coords.length - 1], s }); }
-  const groups = new Set(segs.map(s => find(s.fn)));
+  for (const s of segs) { const e = E.get(s); if (use.get(e.fn) === 1) ends.push({ n: e.fn, p: e.p0, s }); if (use.get(e.tn) === 1) ends.push({ n: e.tn, p: e.p1, s }); }
+  const groups = new Set(segs.map(s => find(E.get(s).fn)));
   if (groups.size < 2) return [];
   const KXm = 111320 * Math.cos(37.76 * Math.PI / 180), KYm = 110540;
   const d = (a, b) => Math.hypot((a[0] - b[0]) * KXm, (a[1] - b[1]) * KYm);
   // a piece with no loose end (a loop) still offers its corners
-  for (const g of groups) if (!ends.some(e => find(e.n) === g)) for (const s of segs) if (find(s.fn) === g) ends.push({ n: s.fn, p: s.coords[0], s });
+  for (const g of groups) if (!ends.some(e => find(e.n) === g)) for (const s of segs) if (find(E.get(s).fn) === g) ends.push({ n: E.get(s).fn, p: E.get(s).p0, s });
   const out = [], merged = new Map([...groups].map(g => [g, g])), top = g => { while (merged.get(g) !== g) g = merged.get(g); return g; };
   for (let k = 0; k < groups.size - 1; k++) {
     let best = null;
@@ -3552,9 +3651,9 @@ function render() {
   const what = [kindLine(segs.filter(isStreet), 'subStreet1', 'subStreets', 'subStreetsOf'), kindLine(segs.filter(isPiece), 'subPiece1', 'subPieces', 'subPiecesOf'),
     kindLine(segs.filter(isInt), 'subInt1', 'subInts', 'subIntsOf'),
     nBlk ? SelAreas.countText() : ''].filter(Boolean).join(' · ') || t('subNone');
-  const gaps = routeGaps(); drawGaps(gaps);
+  const gaps = routeGaps(); drawGaps(gaps); RideParts.draw();
   const routeSegs = state.route ? segs.filter(o => !isInt(o) && state.checked.has(o.cnn)) : [];
-  const routeKm = (routeSegs.reduce((a, o) => a + (o.len || 0), 0) + gaps.reduce((a, g) => a + g.m, 0)) / 1000;
+  const routeKm = (routeSegs.reduce((a, o) => a + RideParts.len(o), 0) + gaps.reduce((a, g) => a + g.m, 0)) / 1000;
   $('route-on').checked = !!state.route;
   $('route-wrap').hidden = !segs.some(o => !isInt(o));
   $('src-wrap').hidden = $('route-wrap').hidden || !feat('ride');   // v133: folded; left out where there's no Ride (Pathfinder)
@@ -3627,9 +3726,73 @@ function describeStreets(segs) {
    carry on. A web page can't track with the screen off: keep the phone mounted and the page open. */
 const Ride = (() => {
   let shownTrace = null, curVia = null;   // { pts, marks } from a saved route, shown when there's no ride
+  const TRACE_COLOR = '#14213D';   // the GPS trace's dots (key row in #lg-trace)
+  // a saved route's trace stays through a reload of this tab (sessionStorage), with the streets it came with,
+  // so a different link opened in the tab doesn't bring it back (v137)
+  const TKEY = 'bp-shown-trace';
+  function keepTrace(list, mk) {
+    try { if (!list || list.length < 2) { sessionStorage.removeItem(TKEY); return; }
+      const t0 = list[0].t * 1000;
+      sessionStorage.setItem(TKEY, JSON.stringify({ t0, tr: traceEnc(list.map(p => ({ lon: p.lon, lat: p.lat, t: p.t * 1000 })), t0).join(''), marks: mk || [],
+        cnns: state.results.filter(isStreet).map(x => x.cnn) })); } catch (e) { }
+  }
+  function restoreTrace() {
+    let k = null; try { k = JSON.parse(sessionStorage.getItem(TKEY)); } catch (e) { }
+    if (!k || !k.tr || on || done) return;
+    const have = new Set(state.results.filter(isStreet).map(x => x.cnn)), was = k.cnns || [];
+    if (!was.length || was.filter(c => have.has(c)).length < was.length / 2) { try { sessionStorage.removeItem(TKEY); } catch (e) { } return; }
+    const list = traceDec(k.tr, k.t0);
+    const go = () => { if (!mapReady) { setTimeout(go, 300); return; } ensureLayers(); shownTrace = { pts: list.map(p => [p.lon, p.lat]), marks: k.marks || [] }; draw(); };
+    go();
+  }
   const RKEY = 'bp-ride', MATCH_M = 15, HEAD_DEG = 35, COVER = 0.5, SHORT_M = 60, MAX_ACC = 35, MIN_STEP = 4, GAP_S = 30;
+  // v139: which 10 m stretches of each street you've been on (cover.bins), so a street ridden only in part
+  // keeps the stretches ridden (RideParts). Leaving a street you've ridden PART_MIN_M of (from a corner, or
+  // PART_MID_M in the middle) adds it even short of COVER: in for a bit, then onto a path or back.
+  const BIN_M = 10, BIN_GAP = 2, PART_MIN_M = 30, PART_MID_M = 50;
   const KXm = 111320 * Math.cos(37.76 * Math.PI / 180), KYm = 110540;
   let on = false, paused = false, done = false, watch = null, lock = null, follow = true;
+  // v138: following keeps the zoom you set by hand (handZoom); a pinch doesn't stop following, and the map waits
+  // for your gesture to end (gesturing). Heading up (headingUp, localStorage bp-ride-heading) turns the map so
+  // the way you're going is up, with you a little below the middle.
+  let handZoom = false, gesturing = false, touches = 0, headingUp = false, lastBearing = null;
+  try { headingUp = localStorage.getItem('bp-ride-heading') === '1'; } catch (e) { }
+  const HEAD_BACK_M = 20, HEAD_TURN_DEG = 8;
+  // the way you're going: the GPS heading while moving, else the bearing over the last HEAD_BACK_M of the trace
+  function travelBearing() {
+    if (gpsHeading != null) return gpsHeading;
+    if (pts.length < 2) return null;
+    const a = pts[pts.length - 1];
+    for (let i = pts.length - 2; i >= 0; i--) { const b = pts[i], dx = (a[0] - b[0]) * KXm, dy = (a[1] - b[1]) * KYm;
+      if (Math.hypot(dx, dy) >= HEAD_BACK_M) return (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360; }
+    return null;
+  }
+  let gpsHeading = null;
+  // where you sit on screen with heading up: lower than the middle, but clear of the ride bar
+  function headOffset() {
+    const H = map.getContainer().clientHeight, rb = $('ride-bar'), barH = rb && !rb.hidden ? rb.offsetHeight : 0;
+    return [0, Math.max(0, Math.round(Math.min(H * 0.7, H - barH - 70) - H / 2))];
+  }
+  function recenter(from) {
+    if (!mapReady || !pts.length) return;
+    const o = { center: pts[pts.length - 1].slice(0, 2), duration: reducedMotion() ? 0 : 500 };
+    // the ride's first fix, or Follow me before you've zoomed by hand: close enough to read the streets
+    if (from === 'start' || (from === 'follow' && !handZoom)) o.zoom = Math.max(map.getZoom(), 17);
+    if (headingUp) { const b = travelBearing(); if (b != null) {
+      if (lastBearing == null || angDiff360(b, lastBearing) > HEAD_TURN_DEG || from !== 'fix') lastBearing = b;
+      o.bearing = lastBearing; } o.offset = headOffset(); }
+    map.easeTo(o);
+  }
+  const angDiff360 = (a, b) => { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); };
+  function setHeading(v) {
+    headingUp = !!v; lastBearing = null;
+    try { localStorage.setItem('bp-ride-heading', headingUp ? '1' : '0'); } catch (e) { }
+    // turning by hand would fight heading up
+    if (mapReady) { if (headingUp) { map.dragRotate.disable(); map.touchZoomRotate.disableRotation(); } else { map.dragRotate.enable(); map.touchZoomRotate.enableRotation(); } }
+    if (headingUp && on && follow) recenter('heading');
+    else if (!headingUp && mapReady) map.easeTo({ bearing: 0, ...(on && follow && pts.length ? { center: pts[pts.length - 1].slice(0, 2), offset: [0, 0] } : {}), duration: reducedMotion() ? 0 : 400 });
+    bar();
+  }
   // pts: [lon, lat, unix s, accuracy, elevation m]; marks: { t, lon, lat, cnn, kind: 'up' | 'down' | 'note', text }
   let pts = [], last = null, heading = null, cur = null, cover = new Map(), added = [], marks = [], seen = new Map(), moving = 0, dist = 0;
   let grid = null, lastT = null, off = [], lastOn = null;
@@ -3662,7 +3825,8 @@ const Ride = (() => {
     const pc = Pieces.add({ coords: Pieces.simplify(coords, 2), kind: 'ride', reach: 40, src: t('pieceFromRide', { date: new Date().toISOString().slice(0, 10) }) }, true);
     if (pc) { render(); writeHash(); toast(t('rideOffAdded', { ft: fmtFt(pc.len) })); }
   }
-  const save = () => { try { localStorage.setItem(RKEY, JSON.stringify({ on, done, pts: pts.slice(-20000), added, marks, seen: [...seen], moving, dist, at: Date.now() })); } catch (e) { } };
+  const binsOut = () => [...cover].filter(([, c]) => c.bins).map(([k, c]) => [k, c.lo, c.hi, c.n, Array.from(c.bins).join('')]);
+  const save = () => { try { localStorage.setItem(RKEY, JSON.stringify({ on, done, pts: pts.slice(-20000), added, marks, seen: [...seen], moving, dist, cov: binsOut(), at: Date.now() })); } catch (e) { } };
   function near(x, y) {
     if (!grid) {
       grid = new Map();
@@ -3698,6 +3862,7 @@ const Ride = (() => {
       const step = Math.hypot(x - last.x, y - last.y);
       if (step < MIN_STEP) return;
       heading = gpsHead != null && !isNaN(gpsHead) ? gpsHead : (Math.atan2(x - last.x, y - last.y) * 180 / Math.PI + 360) % 360;
+      gpsHeading = gpsHead != null && !isNaN(gpsHead) ? gpsHead : null;
       // ride time counts the time between readings, but not long stops (over GAP_S) or pauses
       if (lastT != null && ts - lastT > 0 && ts - lastT <= GAP_S) moving += ts - lastT;
       dist += step;
@@ -3714,7 +3879,7 @@ const Ride = (() => {
     if (pending.size) flushLong(false);
     if (cur) { if (off.length) flushOff([lon, lat]); lastOn = [lon, lat]; } else off.push([lon, lat]);
     draw(); bar(); save();
-    if (follow && mapReady) map.easeTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 17), duration: reducedMotion() ? 0 : 500 });
+    if (follow && mapReady && !gesturing) recenter(pts.length === 1 ? 'start' : 'fix');
   }
   /* The bike network's own lines come first. A line with a CNN whose street runs along it (within BIKE_FAR_M)
      credits that street; a line with no CNN, or whose street is elsewhere (the path under 101 at Cesar Chavez,
@@ -3799,7 +3964,7 @@ const Ride = (() => {
     const bk = bgrid ? best(bgrid.get(Math.floor(x / 100) + ',' + Math.floor(y / 100)) || [], x, y, acc) : null;
     const sb = best(near(x, y), x, y, acc), ob = best(osmNear(x, y), x, y, acc);
     const pick = [bk && { k: 'bike', m: bk, d: bk.o.d - 2 }, sb && { k: 'street', m: sb, d: sb.o.d }, ob && { k: 'osm', m: ob, d: ob.o.d + 1 }].filter(Boolean).sort((a, b) => a.d - b.d)[0];
-    if (!pick) { cur = null; curVia = null; return; }
+    if (!pick) { if (cur) leave(cur); cur = null; curVia = null; return; }
     // what the Ride bar says you're on (v101): a street, a bike lane along it, an SFMTA bike path, an OSM path
     if (pick.k === 'bike' && !bk.s.far) { const st = Logic.db.byCnn.get(bk.s.streetCnn); if (st) { curVia = { k: 'lane', cls: bk.s.cls }; return hit(st, onStreet(st, x, y), ts); } }
     curVia = { k: pick.k, cls: pick.k === 'bike' ? pick.m.s.cls : '' };
@@ -3807,9 +3972,12 @@ const Ride = (() => {
   }
   // a reading on a street or a bike line: how much of it is covered, when, and which way; added at COVER
   function hit(s, o, ts) {
+    if (cur && cur !== s) leave(cur);
     cur = s;
     const c = cover.get(s.cnn) || { lo: o.f, hi: o.f, n: 0 };
     c.lo = Math.min(c.lo, o.f); c.hi = Math.max(c.hi, o.f); c.n++; cover.set(s.cnn, c);
+    if (!s.bike && !s.osm && s.len) { const nb = Math.max(1, Math.ceil(s.len / BIN_M)); if (!c.bins || c.bins.length !== nb) c.bins = new Uint8Array(nb);
+      c.bins[Math.min(nb - 1, Math.max(0, Math.floor(o.f * s.len / BIN_M)))] = 1; }
     const v = seen.get(s.cnn) || { t0: ts, f0: o.f };
     v.t1 = ts; v.f1 = o.f; seen.set(s.cnn, v);
     if (isLong(s)) {
@@ -3822,6 +3990,33 @@ const Ride = (() => {
     if (s.bike) { if (!bikeAdded.has(s.key)) addBike(s); }
     else if (s.osm) addOsm(s);
     else if (!added.includes(s.cnn)) addStreet(s);
+    else updatePart(s);
+  }
+  // the stretches ridden of a street, in meters (runs of covered bins, gaps of BIN_GAP bins filled)
+  function stretches(s) {
+    const c = cover.get(s.cnn); if (!c || !c.bins) return null;
+    const b = c.bins, out = [], end = i => Math.min(s.len, (i + 1) * BIN_M);
+    let start = -1, lastOn = -1;
+    for (let i = 0; i < b.length; i++) if (b[i]) {
+      if (start < 0) start = i; else if (i - lastOn - 1 > BIN_GAP) { out.push([start * BIN_M, end(lastOn)]); start = i; }
+      lastOn = i; }
+    if (start >= 0) out.push([start * BIN_M, end(lastOn)]);
+    return out;
+  }
+  // an added street: keep the stretches ridden when it isn't ridden end to end (RideParts)
+  function updatePart(s) {
+    if (!added.includes(s.cnn)) return;
+    const r = stretches(s); if (!r) return;
+    if (RideParts.set(s.cnn, r)) { RideParts.draw(); writeHash(); }
+  }
+  // leaving a street: one ridden only in part goes in when you've been on enough of it (in from a corner and
+  // onto a path, or a U-turn), and an added one keeps what you rode of it
+  function leave(s) {
+    if (!s || s.bike || s.osm || !s.len) return;
+    if (added.includes(s.cnn)) { updatePart(s); return; }
+    const c = cover.get(s.cnn), r = stretches(s); if (!c || !r || c.n < 3) return;
+    const m = r.reduce((a, [x, y]) => a + (y - x), 0), atEnd = r.some(([x, y]) => x <= RideParts.PART_END_M || y >= s.len - RideParts.PART_END_M);
+    if (m >= (atEnd ? PART_MIN_M : PART_MID_M)) { RideParts.set(s.cnn, r); addStreet(s); }
   }
   /* Connecting a gap on a ride (v107): the GPS trace between its two ends, instead of a straight line, and
      the paths it ran along there. Where the trace keeps within TIGHT_M of an OSM path or an SFMTA bike path,
@@ -3922,6 +4117,7 @@ const Ride = (() => {
   function addStreet(s) {
     if (!added.includes(s.cnn)) added.push(s.cnn);
     SrcStyle.markRide(s.cnn);
+    { const r = stretches(s); if (r) RideParts.set(s.cnn, r); }
     if (!state.results.some(r => r.cnn === s.cnn)) state.results = [...state.results, s];
     state.checked.add(s.cnn);
     if (!state.title) state.title = t('rideTitleList');
@@ -3970,6 +4166,7 @@ const Ride = (() => {
     // the ride's own readings while riding or just stopped; once closed, only a trace opened with a saved route (v100)
     const live = on || done, tp = live ? pts : shownTrace ? shownTrace.pts : [], tm = live ? marks : shownTrace ? shownTrace.marks : [];
     if (tp.length > 1) f.push({ type: 'Feature', properties: { part: 'track' }, geometry: { type: 'LineString', coordinates: tp.map(p => [p[0], p[1]]) } });
+    { const k = $('lg-trace'); if (k) { k.hidden = tp.length < 2; if (tp.length > 1) k.querySelector('small').textContent = tp.length.toLocaleString(); } }
     if (cur && on) f.push({ type: 'Feature', properties: { part: 'cur' }, geometry: { type: 'LineString', coordinates: cur.coords } });
     // how much of the street you're on has been covered (it's added at half)
     const cv = cur && on && cover.get(cur.cnn);
@@ -3989,7 +4186,9 @@ const Ride = (() => {
     map.addSource('ride', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'bp-ride-cur', type: 'line', source: 'ride', filter: ['==', ['get', 'part'], 'cur'], layout: { 'line-cap': 'round' }, paint: { 'line-color': '#FFC53D', 'line-width': 12, 'line-opacity': 0.75 } });
     map.addLayer({ id: 'bp-ride-covered', type: 'line', source: 'ride', filter: ['==', ['get', 'part'], 'covered'], layout: { 'line-cap': 'round' }, paint: { 'line-color': '#FF3D7F', 'line-width': 6 } });
-    map.addLayer({ id: 'bp-ride-track', type: 'line', source: 'ride', filter: ['==', ['get', 'part'], 'track'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#1C7ED6', 'line-width': 2.5, 'line-dasharray': [1, 1.5] } });
+    // the GPS trace: dark dots on a white band, so it shows on top of ride streets (whose casing is blue) (v136)
+    map.addLayer({ id: 'bp-ride-track-case', type: 'line', source: 'ride', filter: ['==', ['get', 'part'], 'track'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 4, 18, 7], 'line-opacity': 0.9 } });
+    map.addLayer({ id: 'bp-ride-track', type: 'line', source: 'ride', filter: ['==', ['get', 'part'], 'track'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': TRACE_COLOR, 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 2, 18, 3.5], 'line-dasharray': [0.1, 1.8] } });
     if (!map.hasImage('bp-note-flag')) map.addImage('bp-note-flag', flagImage(), { pixelRatio: 1.5 });
     map.addLayer({ id: 'bp-ride-note', type: 'symbol', source: 'ride', filter: ['all', ['==', ['get', 'part'], 'mark'], ['==', ['get', 'kind'], 'note']],
       layout: { 'icon-image': 'bp-note-flag', 'icon-anchor': 'bottom-left', 'icon-offset': [-3, 0], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
@@ -3997,7 +4196,16 @@ const Ride = (() => {
     // you: solid blue while the map follows you; hollow once you've panned away
     map.addLayer({ id: 'bp-ride-me', type: 'circle', source: 'ride', filter: ['==', ['get', 'part'], 'me'], paint: { 'circle-radius': 9, 'circle-color': ['case', ['get', 'follow'], '#1C7ED6', '#fff'], 'circle-stroke-color': '#1C7ED6', 'circle-stroke-width': 4 } });
     arrangeLayers();
-    map.on('dragstart', () => { if (on && follow) { follow = false; draw(); bar(); } });
+    // a one-finger (or mouse) drag stops following; a pinch zooms and keeps following (v138)
+    const cv = map.getCanvasContainer();
+    cv.addEventListener('touchstart', e => { touches = Math.max(touches, e.touches.length); }, { passive: true });
+    cv.addEventListener('touchend', e => { if (!e.touches.length) setTimeout(() => { touches = 0; }, 0); }, { passive: true });
+    map.on('dragstart', () => { if (on && follow && touches < 2) { follow = false; draw(); bar(); } });
+    map.on('movestart', e => { if (e.originalEvent && on) gesturing = true; });
+    map.on('moveend', () => { if (!gesturing) return; gesturing = false; if (on && follow) recenter('gesture'); });
+    map.on('zoomend', e => { if (e.originalEvent && on) handZoom = true; });
+    // the compass button turns north up back on
+    const cp = document.querySelector('.maplibregl-ctrl-compass'); if (cp) cp.addEventListener('click', () => { if (headingUp) setHeading(false); });
   }
   // a flag on a pole, for notes (yellow, like the note button)
   function flagImage() {
@@ -4016,9 +4224,10 @@ const Ride = (() => {
   function start(resume) {
     if (!('geolocation' in navigator)) { toast(t('rideNoGeo')); return; }
     ensureLayers(); loadBikes();
-    on = true; paused = false; done = false; follow = true;
+    on = true; paused = false; done = false; follow = true; handZoom = false; lastBearing = null;
+    if (headingUp && mapReady) { map.dragRotate.disable(); map.touchZoomRotate.disableRotation(); }
     off = []; lastOn = null;
-    if (!resume) { SaveTo.setCurrent(null); shownTrace = null; pts = []; added = []; marks = []; cover = new Map(); seen = new Map(); last = null; lastT = null; heading = null; moving = 0; dist = 0; bikeAdded.clear(); osmAdded.clear(); pending.clear(); }
+    if (!resume) { RideParts.clear(); SaveTo.setCurrent(null); shownTrace = null; pts = []; added = []; marks = []; cover = new Map(); seen = new Map(); last = null; lastT = null; heading = null; moving = 0; dist = 0; bikeAdded.clear(); osmAdded.clear(); pending.clear(); }
     state.route = true; const rc = $('route-on'); if (rc) rc.checked = true;
     if (watch != null) navigator.geolocation.clearWatch(watch);
     watch = navigator.geolocation.watchPosition(p => feed(p.coords.longitude, p.coords.latitude, p.coords.accuracy, p.timestamp, p.coords.heading),
@@ -4048,8 +4257,10 @@ const Ride = (() => {
   function stop() {
     if (off.length) flushOff(null);
     flushLong(true);
+    if (cur) leave(cur);
     on = false; paused = false; done = true;
     if (watch != null) navigator.geolocation.clearWatch(watch); watch = null;
+    if (mapReady) { map.dragRotate.enable(); map.touchZoomRotate.enableRotation(); if (headingUp && map.getBearing()) map.easeTo({ bearing: 0 }); }
     try { lock && lock.release(); } catch (e) { } lock = null;
     cur = null; draw(); bar(); save();
   }
@@ -4112,6 +4323,7 @@ const Ride = (() => {
       <div class="rb-btns">
         ${cur && !cur.bike && !cur.osm ? `<button type="button" class="btn small" data-rb="${has ? 'drop' : 'add'}">${esc(t(has ? 'rideDrop' : 'rideAdd'))}</button>` : ''}
         <button type="button" class="btn small" data-rb="note">✎ ${esc(t('rideNote'))}</button>
+        <button type="button" class="btn small rb-heading" data-rb="heading" aria-pressed="${headingUp}" title="${esc(t('rideHeadingTitle'))}">${esc(t('rideHeading'))}</button>
         <button type="button" class="btn small" data-rb="${paused ? 'resume' : 'pause'}">${esc(t(paused ? 'rideResume' : 'ridePause'))}</button>
         <button type="button" class="btn small" data-rb="stop">${esc(t('rideStop'))}</button>
       </div>
@@ -4121,7 +4333,8 @@ const Ride = (() => {
     const b = e.target.closest('[data-rb]'); if (!b) return;
     const k = b.dataset.rb, el = $('ride-bar');
     if (k === 'stop') stop(); else if (k === 'pause') pause(true); else if (k === 'resume') pause(false);
-    else if (k === 'follow') { follow = true; draw(); bar(); if (pts.length) map.easeTo({ center: pts[pts.length - 1].slice(0, 2), zoom: Math.max(map.getZoom(), 17) }); }
+    else if (k === 'follow') { follow = true; draw(); bar(); recenter('follow'); }
+    else if (k === 'heading') setHeading(!headingUp);
     else if (k === 'up' || k === 'down') mark(k);
     else if (k === 'add' && cur) addStreet(cur);
     else if (k === 'drop' && cur) { state.checked.delete(cur.cnn); added = added.filter(c => c !== cur.cnn); render(); writeHash(); bar(); save(); }
@@ -4138,6 +4351,7 @@ const Ride = (() => {
     let r = null; try { r = JSON.parse(localStorage.getItem(RKEY)); } catch (e) { }
     if (!r) return;
     marks = r.marks || []; seen = new Map(r.seen || []); moving = r.moving || 0; dist = r.dist || 0;
+    cover = new Map((r.cov || []).map(([k, lo, hi, n, b]) => [k, { lo, hi, n, bins: Uint8Array.from(String(b), ch => +ch) }]));
     (r.added || []).forEach(c => SrcStyle.markRide(c));
     if (!r.on && !r.done && Date.now() - (r.at || 0) < 24 * 3600e3) { pts = r.pts || []; added = r.added || []; }
     if ((r.on || r.done) && Date.now() - (r.at || 0) < 6 * 3600e3) {
@@ -4200,8 +4414,9 @@ const Ride = (() => {
     // the GPS readings, for a "trace" tab: the same columns a file of readings is read with (readingsOf)
     readingsRows: () => pts.map(p => ({ time: new Date(p[2] * 1000).toISOString(), lat: p[1], lon: p[0], accuracy_m: p[3], elevation_m: p[4] ?? '' })),
     // a saved route's trace and marks, drawn under it (dotted), until Start over or another ride
-    showTrace(list, mk) { ensureLayers(); shownTrace = { pts: list.map(p => [p.lon, p.lat]), marks: mk || [] }; draw(); },
-    clearTrace() { shownTrace = null; draw(); },
+    showTrace(list, mk) { ensureLayers(); shownTrace = { pts: list.map(p => [p.lon, p.lat]), marks: mk || [] }; draw(); keepTrace(list, mk); },
+    clearTrace() { shownTrace = null; draw(); try { sessionStorage.removeItem(TKEY); } catch (e) { } },
+    restoreTrace,
     alongTrace,
     refreshBar: () => { if (done) bar(); },
   };
@@ -4402,6 +4617,7 @@ function cardHTML(s) {
       <dt>${esc(t('nhood'))}</dt><dd>${hoodsHTML(s)}</dd>
       ${censusFacts(s)}
       <dt>${esc(t('length'))}</dt><dd>${esc(t('ft', { n: fmtFt(s.len) }))} · <a href="${esc(streetViewUrl(s))}" target="_blank" rel="noopener" class="sv-link">${esc(t('streetView'))}</a></dd>
+      ${RideParts.get(s.cnn) ? `<dt>${esc(t('ridPartRow'))}</dt><dd class="rid-part">${esc(RideParts.text(s))}</dd>` : ''}
       <dt>${esc(t('slope'))}</dt><dd data-slope="${s.cnn}">${slopeHTML(s)}</dd>
       ${Sweep.row(s)}
       ${transitFacts(s)}
@@ -4551,7 +4767,7 @@ function setupResultsEvents() {
     const blk = e.target.closest('[data-blk]');
     if (blk) { SelAreas.cardClick(e, blk); return; }
     const chip = e.target.closest('[data-copy]');
-    if (chip) { copyText(chip.dataset.copy, t('copiedCnn', { cnn: chip.dataset.copy })); return; }
+    if (chip) { copyText(chip.dataset.copy, chip.dataset.copyWhat === 'osm' ? t('copiedId', { id: chip.dataset.copy }) : t('copiedCnn', { cnn: chip.dataset.copy })); return; }
     const nbf = e.target.closest('[data-nb-from]');   // v130: Open in Nearby from this card
     if (nbf) { NearbyView.open('s:' + nbf.dataset.nbFrom); NearbyView.run(); return; }
     const rm = e.target.closest('[data-remove]');
@@ -4670,6 +4886,7 @@ function record(s) {
   const side = p => { const x = sides.find(y => y.parity === p); return x ? x.side : ''; };
   return {
     type: 'street', cnn: s.cnn, streetname: s.street, from_street: s.f, to_street: s.t, route_source: SrcStyle.srcOf(s) === 'ride' ? 'ride' : 'picked', note: Ride.note(s.cnn), ...Ride.fields(s.cnn),
+    ...(RideParts.get(s.cnn) ? { ride_part: RideParts.enc(RideParts.get(s.cnn)), ride_m: Math.round(RideParts.len(s)) } : {}),
     lf_fadd: s.lf[0], lf_toadd: s.lf[1], rt_fadd: s.rt[0], rt_toadd: s.rt[1],
     odd_side: side('odd'), even_side: side('even'),
     divided_side: s.partners.length ? s.dividedSide : '',
@@ -4708,7 +4925,7 @@ function gapRecord(g) {
 function routeItems(segs, recs) {
   const gaps = state.route ? routeGaps() : [];
   const after = new Map(); gaps.forEach(g => { const k = g.from.s.cnn; if (!after.has(k)) after.set(k, []); after.get(k).push({ r: gapRecord(g), c: [g.from.p, g.to.p] }); });
-  const items = recs.flatMap((r, i) => { const s = segs[i]; return [{ r, c: s && !isInt(s) && s.coords ? s.coords : null }, ...(s && after.get(s.cnn) || [])]; });
+  const items = recs.flatMap((r, i) => { const s = segs[i]; return [{ r, c: s && !isInt(s) && s.coords ? RideParts.coords(s) : null }, ...(s && after.get(s.cnn) || [])]; });
   if (state.route) orientChain(items);
   items.forEach(it => { it.r.polyline = it.c && it.c.length > 1 ? polyEnc(it.c) : ''; });
   return items;
@@ -4741,7 +4958,7 @@ const baseUrl = () => location.origin + location.pathname;
 function linkFor(segs) {
   let pk = ''; try { pk = SelAreas.pickHash(); } catch (e) { }
   const ph = Pieces.hashOf(segs);
-  const rsl = segs.filter(o => !isPiece(o) && SrcStyle.isRide(o.cnn)).map(o => o.cnn);
+  const rsl = segs.filter(o => !isPiece(o) && SrcStyle.isRide(o.cnn)).map(o => RideParts.token(o.cnn));
   const parts = [segs.length ? 'cnn=' + ph.cnn : '', ph.pc ? 'pc6=' + ph.pc : '', rsl.length ? 'rs=' + rsl.join(',') : '', pk ? 'pick=' + pk : '', state.route && segs.length > 1 ? 'route=1' : ''].filter(Boolean);
   return baseUrl() + (parts.length ? '#' + parts.join('&') : '');
 }
@@ -4785,7 +5002,7 @@ const SaveTo = (() => {
     const recs = copyRecords(segs).map(r => isRoute && ['street', 'gap', 'intersection', 'piece'].includes(r.kind) ? { order: ++n, ...r } : r);
     const cols = [...new Set(recs.flatMap(r => Object.keys(r)))];
     const streets = segs.filter(s => !isInt(s)), gaps = isRoute ? routeGaps() : [], pieces = segs.filter(isPiece).length;
-    const lenM = streets.reduce((a, s) => a + (s.len || 0), 0) + gaps.reduce((a, g) => a + (g.m || 0), 0);
+    const lenM = streets.reduce((a, s) => a + RideParts.len(s), 0) + gaps.reduce((a, g) => a + (g.m || 0), 0);
     return { isRoute, cols, rows: [cols, ...recs.map(r => cols.map(c => r[c] == null ? '' : String(r[c])))], recs,
       line: isRoute ? polyEnc(routeLine(recs.filter(r => r.polyline).map(r => ({ c: polyDec(r.polyline) })))) : '',
       streets: streets.length - pieces, pieces, ints: segs.length - streets.length, gaps: gaps.length, km: (lenM / 1000).toFixed(2), link: linkFor(segs) };
@@ -4888,7 +5105,7 @@ function writeHash() {
   // in the list's order (the route's), then anything checked that isn't in the list
   if (cnns.length) { const ck = [...state.results.filter(r => state.checked.has(r.cnn)), ...cnns.filter(c => !state.results.some(r => r.cnn === c)).map(c => ({ cnn: c }))], h = Pieces.hashOf(ck);
     parts.push('cnn=' + h.cnn); if (h.pc) parts.push('pc6=' + h.pc);
-    const rs = ck.filter(o => !isPiece(o) && SrcStyle.isRide(o.cnn)).map(o => o.cnn); if (rs.length) parts.push('rs=' + rs.join(',')); }
+    const rs = ck.filter(o => !isPiece(o) && SrcStyle.isRide(o.cnn)).map(o => RideParts.token(o.cnn)); if (rs.length) parts.push('rs=' + rs.join(',')); }
   if (cnns.length && state.route) parts.push('route=1');
   else if (state.street) parts.push('street=' + encodeURIComponent(P(state.street).toLowerCase()).replace(/%20/g, '+'));
   if (Logic.db && Logic.db.searchAll) parts.push('all=1');
@@ -4910,7 +5127,9 @@ function writeHash() {
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   const list = k => (p.get(k) || '').split(',').map(s => s.trim()).filter(Boolean);
-  list('rs').map(Number).filter(Boolean).forEach(c => SrcStyle.markRide(c));
+  list('rs').map(x => parseInt(x, 10)).filter(Boolean).forEach(c => SrcStyle.markRide(c));
+  // the stretches ridden of streets ridden only in part: rs=<cnn>:<lo>-<hi>[+<lo>-<hi>] (v139)
+  if (p.has('cnn') && Logic.db) RideParts.load(list('rs'));
   return { cnn: list('cnn').filter(x => /^p\d+$/.test(x) || /^x:\d+-\d+$/.test(x) || Number(x)), pc: p.get('pc6') || p.get('pc'), pcPrec: p.get('pc6') ? 6 : 5, street: list('street'), all: p.get('all') === '1', minor: p.get('minor') !== '0', lang: p.get('lang'), quiet: list('quiet'),
     layers: Object.fromEntries(list('layers').map(x => x.split(':')).filter(x => x.length === 2)), lands: p.get('lands'),
     areas: Object.fromEntries(list('areas').map(x => x.split(':')).filter(x => x.length === 2)), urls: p.getAll('url'), pick: p.get('pick'), route: p.get('route') === '1' };
@@ -5039,6 +5258,7 @@ function initMap() {
   });
   Focus.gate(map);
   map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'top-right');
+  map.addControl({ onAdd() { const z = $('zoom-read'); z.classList.add('maplibregl-ctrl'); return z; }, onRemove() {} }, 'top-right');
   // full screen and 3D, under the zoom buttons (wired up in setupMapMenus)
   map.addControl({ onAdd() { const d = document.createElement('div'); d.className = 'maplibregl-ctrl maplibregl-ctrl-group bp-ctl';
     d.innerHTML = `<button type="button" id="ctl-me" aria-pressed="false"></button><button type="button" id="ride-btn" aria-pressed="false"${feat('ride') ? '' : ' hidden'} title="${esc(t('rideTitle'))}" aria-label="${esc(t('rideTitle'))}">${ICO_BIKE}</button><button type="button" id="full-btn" aria-pressed="false"></button><button type="button" id="ctl-3d" aria-pressed="false">3D</button>`; return d; }, onRemove() {} }, 'top-right');
@@ -5429,7 +5649,7 @@ const LAYER_ORDER = [
     || /^bp-area-.*-(case|line)$/.test(id)],
   ['streets', id => ['bp-lyr-muni', 'bp-all', 'bp-sweep-soon', 'bp-lyr-osm', 'bp-lyr-osm-steps', 'bp-lyr-osm-hit', 'bp-lyr-bike', 'bp-lyr-bike-dash', 'bp-lyr-slow', 'bp-quiet', 'bp-oneway', 'bp-all-hit'].includes(id)],
   ['points', id => ['bp-lyr-trees', 'bp-lyr-businesses', 'bp-quiet-int', 'bp-quiet-angle-fill', 'bp-quiet-angle', 'bp-quiet-angle-90', ...POI_LAYERS].includes(id)],
-  ['selection', id => ['bp-ride-cur', 'bp-ride-track', 'bp-ride-mark', 'bp-ride-note', 'bp-ride-me', 'bp-gaps', 'bp-piece-hit', 'bp-piece-gps', 'bp-piece-hand', 'bp-piece-trail', 'bp-piece-id', 'bp-piece-solid', 'bp-piece', 'bp-piece-white', 'bp-piece-case', 'bp-piece-label', 'bp-ride-covered', 'bp-place-lot', 'bp-place-pin', 'bp-place-pin-dot', 'bp-near-line', 'bp-nb-hover', 'bp-nb-pin', 'bp-nb-match', 'bp-nb-start', 'bp-nb-me', 'bp-pick-line', 'bp-card-hl-dot', 'bp-card-hl', 'bp-street', 'bp-preview-cross', 'bp-preview-casing', 'bp-preview', 'bp-context', 'bp-cand', 'bp-sel-casing', 'bp-sel', 'bp-hover', 'bp-corners', 'bp-corners-hit', 'bp-ends', 'bp-pick-outline', 'bp-pick-hover'].includes(id)],
+  ['selection', id => ['bp-ride-cur', 'bp-part-off', 'bp-part-off-dash', 'bp-part-cut', 'bp-ride-track-case', 'bp-ride-track', 'bp-ride-mark', 'bp-ride-note', 'bp-ride-me', 'bp-gaps', 'bp-piece-hit', 'bp-piece-gps', 'bp-piece-hand', 'bp-piece-trail', 'bp-piece-id', 'bp-piece-solid', 'bp-piece', 'bp-piece-white', 'bp-piece-case', 'bp-piece-label', 'bp-ride-covered', 'bp-place-lot', 'bp-place-pin', 'bp-place-pin-dot', 'bp-near-line', 'bp-nb-hover', 'bp-nb-pin', 'bp-nb-match', 'bp-nb-start', 'bp-nb-me', 'bp-pick-line', 'bp-card-hl-dot', 'bp-card-hl', 'bp-street', 'bp-preview-cross', 'bp-preview-casing', 'bp-preview', 'bp-context', 'bp-cand', 'bp-sel-casing', 'bp-sel', 'bp-hover', 'bp-corners', 'bp-corners-hit', 'bp-ends', 'bp-pick-outline', 'bp-pick-hover'].includes(id)],
   // your files: above the selection and corners, so they stay clickable close in
   ['files', id => /^bp-feat-hl/.test(id) || /^bp-drop-\d+-(line|pt|sym|dot)$/.test(id)],
   ['3d', id => id === 'bp-lyr-buildings-3d'],
@@ -5968,8 +6188,14 @@ function addOverlayLayers(popup) {
       const f = e.features[0]; if (!f || !f.properties.id) return;
       if (map.queryRenderedFeatures(e.point, { layers: ['bp-all-hit', 'bp-piece-hit'].filter(l => map.getLayer(l)) }).length) return;
       const g = f.geometry, c = g.type === 'LineString' ? g.coordinates : g.type === 'MultiLineString' ? g.coordinates.flat() : null;
-      Pieces.toggleOsm(f.properties.id, f.properties, c);
+      Pieces.toggleOsm(f.properties.id, f.properties, c).then(added => {
+        const p = f.properties, name = p.name || t('osm_' + (p.kind || 'foot'));
+        osmPop.setLngLat(e.lngLat).setHTML(`<div class="osm-pop"><b>${esc(name)}</b> <small class="muted">${esc(p.highway || '')}</small><br>${osmIdsHTML(p.id)}<br><small class="muted">${esc(t(added ? 'osmAdded' : 'osmRemoved'))}</small></div>`).addTo(map);
+      });
     });
+    // the click popup takes pointer events (class bp-rec), so its ids can be copied
+    const osmPop = new maplibregl.Popup({ closeButton: true, closeOnClick: true, className: 'bp-rec', offset: 10, maxWidth: '340px' });
+    map.getContainer().addEventListener('click', ev => { const b = ev.target.closest('.osm-pop [data-copy]'); if (b) { ev.stopPropagation(); copyText(b.dataset.copy, t('copiedId', { id: b.dataset.copy })); } });
   }
   if (map.getSource('lyr-landuse')) {
     map.addLayer({ id: 'bp-lyr-landuse-fill', type: 'fill', source: 'lyr-landuse', 'source-layer': 'parcels',
@@ -6982,8 +7208,8 @@ const Tiles = (() => {
           filter: ['>', ['coalesce', ['get', 'n'], 1], 1],
           layout: { visibility: 'none', 'text-field': ['to-string', count], 'text-font': LABEL_FONT, 'text-size': 10.5, 'text-allow-overlap': true },
           paint: { 'text-color': '#FFFFFF' } }, pointBelow);
-        // from zoom 18, the first storefront's name under each dot (sf-blocks' `name`; `name_all` with Show all)
-        map.addLayer({ id: 'bp-lyr-businesses-name-label', type: 'symbol', ...src('businesses'), minzoom: 18,
+        // from zoom 17 (v140; was 18), the first storefront's name under each dot (sf-blocks' `name`; `name_all` with Show all)
+        map.addLayer({ id: 'bp-lyr-businesses-name-label', type: 'symbol', ...src('businesses'), minzoom: 17,
           layout: { visibility: 'none', 'text-field': ['coalesce', ['get', bizAll ? 'name_all' : 'name'], ''], 'text-font': LABEL_FONT, 'text-size': 11,
             'text-anchor': 'top', 'text-offset': [0, 1.1], 'text-max-width': 9, 'text-padding': 2, 'text-optional': true },
           paint: { 'text-color': '#3D2C8D', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1.6 } }, pointBelow);
@@ -7875,9 +8101,11 @@ const Drops = (() => {
     const rows = f.feats.map(x => x.properties), out = [];
     for (const r of rows) {
       const k = String(r.kind || r.type || '').toLowerCase(), cnn = +r.cnn;
-      if (k === 'street' || k === 'intersection') { const it = cnn && Logic.item(cnn); if (it) { out.push(it); if (r.route_source === 'ride') SrcStyle.markRide(cnn); } }
+      if (k === 'street' || k === 'intersection') { const it = cnn && Logic.item(cnn); if (it) { out.push(it); if (r.route_source === 'ride') SrcStyle.markRide(cnn); if (r.ride_part) RideParts.set(cnn, RideParts.dec(r.ride_part)); } }
       else if (k === 'piece') { const c = r.polyline ? polyDec(String(r.polyline)) : null;
-        const pc = c && c.length > 1 && Pieces.make({ coords: c, kind: r.piece_kind || 'line', name: r.streetname || '', src: r.piece_source || shown(f) }); if (pc) out.push(pc); }
+        const pc = c && c.length > 1 && Pieces.make({ coords: c, kind: r.piece_kind || 'line', name: r.streetname || '', src: r.piece_source || shown(f) });
+        if (pc && r.osm_id && osmParts(r.osm_id)) { pc.osm = String(r.osm_id); if (pc.pk === 'osm') pc.fkey = 'osm:' + pc.osm; }
+        if (pc) out.push(pc); }
     }
     if (!out.length) return;
     setResults(out, shown(f));
@@ -8227,7 +8455,12 @@ const Drops = (() => {
         const trId = got.tabs.find(y => y.title === `${tab.title} ${t('saveTabTrace')}`), mkId = got.tabs.find(y => y.title === `${tab.title} ${t('saveTabMarks')}`);
         if (trId) f.sheet.traceGid = trId.sheetId; if (mkId) f.sheet.marksGid = mkId.sheetId;
         if (tr.length) f.trace = tr.map(r => ({ lon: +r.lon, lat: +r.lat, t: Date.parse(r.time) / 1000, acc: +r.accuracy_m || 8 })).filter(p => isFinite(p.lon) && isFinite(p.lat));
-        if (mk.length) f.marks = mk.map(r => ({ lon: +r.lon, lat: +r.lat, kind: r.mark === '👍' ? 'up' : r.mark === '👎' ? 'down' : 'note' })).filter(m => isFinite(m.lon) && isFinite(m.lat)); };
+        if (mk.length) f.marks = mk.map(r => ({ lon: +r.lon, lat: +r.lat, kind: r.mark === '👍' ? 'up' : r.mark === '👎' ? 'down' : 'note' })).filter(m => isFinite(m.lon) && isFinite(m.lat));
+        // since v105 a ride's trace and marks are on its Routes row (the newest row for this tab), not in tabs of their own (v136)
+        if (!tr.length && src) { const row = routes.filter(r => (r.tab_id !== '' && +r.tab_id === src.sheetId) || r.tab === tab.title).pop();
+          const ts = row ? [row.trace_polyline, row.trace_polyline_2, row.trace_polyline_3].filter(Boolean).join('') : '', t0 = row ? Date.parse(row.trace_start) : NaN;
+          if (ts && isFinite(t0)) f.trace = traceDec(ts, t0);
+          if (row && !mk.length) try { f.marks = JSON.parse(row.marks || '[]').map(m => ({ t: Date.parse(m[0]) / 1000, lat: +m[1], lon: +m[2], kind: m[3], text: m[4] })); } catch (e) { } } };
       // a project sheet: its Routes rows can be opened as routes, with their trace and marks (v103)
       const rtab = got.tabs.find(y => y.title === t('saveTabRoutes')), routes = rtab ? rowsOf(rtab.title).filter(r => /#/.test(r.block_party_link || '')) : [];
       if (routes.length) { pickTabs(got.name, tabs, chosen => chosen.forEach(addTab), routes, r => openSaved(r, got)); return; }
@@ -9370,7 +9603,7 @@ const NearbyView = (() => {
       }
       const m = cardCache.get(ck);
       if (!m) return `<dt>${esc(l.label)}</dt><dd><span class="wait-inline">${esc(t('checking'))}</span></dd>`;
-      const body = m.length ? `<ul class="ng-list">${m.slice(0, 50).map(x => `<li>${esc(x.pl.name)} <span class="muted">· ${esc(x.where)}</span></li>`).join('')}${m.length > 50 ? '<li>…</li>' : ''}</ul>` : '';
+      const body = m.length ? `<ul class="ng-list">${m.slice(0, 50).map(x => `<li>${esc(x.pl.name)} <span class="muted">· ${esc(x.where)}</span>${x.contact ? `<span class="nb-contact">${esc(x.contact)}</span>` : ''}</li>`).join('')}${m.length > 50 ? '<li>…</li>' : ''}</ul>` : '';
       return `<dt>${esc(l.label)}</dt><dd>${m.length ? foldDD(esc(Drops.nearSummary(m.length, s)), body, 'nbc-' + k) : esc(t('dropNoneNear'))}</dd>`;
     }).join('');
   }
@@ -9404,6 +9637,8 @@ const NearbyView = (() => {
     }
     return out.sort((a, b) => a.d - b.d);
   }
+  // v140: a single street or corner as a starting place goes by its name, not its CNN
+  const startName = k => k === 'me' ? t('nbYou') : k === 'streets' ? t('nbYourStreets') : k && k.startsWith('s:') && segOfKey(k) ? placeOfSeg(segOfKey(k)).name : (listOf(k) || {}).label || k;
   // ---- a run: every starting place against every chosen list
   async function run() {
     const job = ++running, how = { ...Drops.nearMode }, area = Drops.areaKey();
@@ -9422,7 +9657,7 @@ const NearbyView = (() => {
       rows.push({ pl, m });
       if (i % 10 === 9) { out.innerHTML = `<p class="muted">${esc(t('nbWorking', { n: i + 1, total: starts.length }))}</p><div class="nb-prog"><i style="width:${Math.round(100 * (i + 1) / starts.length)}%"></i></div>`; await new Promise(r => setTimeout(r)); }
     }
-    res = { start, startLabel: start === 'me' ? t('nbYou') : start === 'streets' ? t('nbYourStreets') : (listOf(start) || {}).label || start, how, howLabel: Drops.nearOptions().opts.find(([v]) => v === Drops.nearOptions().cur)[1], lists, rows };
+    res = { start, startLabel: startName(start), how, howLabel: Drops.nearOptions().opts.find(([v]) => v === Drops.nearOptions().cur)[1], lists, rows };
     drawMap(); showOut();
     const o = $('nb-out'); if (o && window.innerWidth <= 860) o.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
     if (start !== 'me' || rows.length > 1) { try { Table.show('nearby'); } catch (e) { } }
@@ -9464,7 +9699,7 @@ const NearbyView = (() => {
     // a click on a match: pick it, and show its row in the table (or the list)
     // (the exact point comes from the feature's own property: rendered coordinates are rounded)
     map.on('click', 'bp-nb-match', e => { const f = e.features[0]; if (!f) return; const ll = String(f.properties.ll).split(',').map(Number);
-      pick(ll); revealMatch(f.properties.sid, f.properties.lkey, ll); });
+      pick(ll); detail(ll); revealMatch(f.properties.sid, f.properties.lkey, ll); });
     map.addLayer({ id: 'bp-nb-start', type: 'circle', source: 'nb-hl', filter: ['==', ['get', 'role'], 'start'],
       paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 5, 17, 11], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#1E2340', 'circle-stroke-width': ['case', ['get', 'on'], 4, 2] } });
     map.addLayer({ id: 'bp-nb-me', type: 'circle', source: 'nb-me', paint: { 'circle-radius': 8, 'circle-color': '#1C7ED6', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
@@ -9511,7 +9746,7 @@ const NearbyView = (() => {
   }
   // ---- the panel
   // v133: "Look for" folds; folded, it names what's ticked
-  let lookOpen = false;
+  let lookOpen = false, layersOpen = false;
   const pickedText = ls => { const on = ls.filter(l => chosen.has(l.key) && l.key !== start).map(l => l.label); return on.length ? (on.length > 3 ? t('nbPickedN', { first: on.slice(0, 2).join(', '), n: on.length - 2 }) : on.join(', ')) : t('nbPickedNone'); };
   function panelHTML() {
     const { files, layers } = listsAvail();
@@ -9527,7 +9762,7 @@ const NearbyView = (() => {
       <div class="nb-step"><span class="nb-n">2</span><div><b>${esc(t('nbHow'))}</b><div class="nb-howrow"><select id="nb-how">${opts.map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select><button type="button" class="btn primary" data-nb-go>${esc(t('nbFind'))}</button></div></div></div>
       <div class="nb-step"><span class="nb-n">3</span><details class="nb-look" id="nb-look" ${lookOpen ? 'open' : ''}><summary><b>${esc(t('nbLookFor'))}</b> <span class="nb-picked">${esc(pickedText([...files, ...layers]))}</span></summary>
         ${files.length ? `<p class="nb-grp">${esc(t('grpFiles'))}</p>${files.map(box).join('')}` : `<p class="muted">${esc(t('nbNoFiles'))}</p>`}
-        <p class="nb-grp">${esc(t('nbLayers'))}</p>${layers.map(box).join('')}</details></div>
+        <details class="nb-look nb-layers" id="nb-layers" ${layersOpen ? 'open' : ''}><summary><span class="nb-grp">${esc(t('nbLayers'))}</span> <span class="nb-picked">${esc(pickedText(layers))}</span></summary>${layers.map(box).join('')}</details></details></div>
       <div id="nb-out"></div>`;
   }
   function showOut() {
@@ -9629,7 +9864,7 @@ const NearbyView = (() => {
   function setup() {
     $('nearby-btn').addEventListener('click', () => $('nb-panel').hidden ? open() : close());
     // the sidebar fold opens and closes Nearby too (not when open() / close() just set it)
-    document.addEventListener('toggle', e => { if (e.target.id === 'nb-look') lookOpen = e.target.open; }, true);
+    document.addEventListener('toggle', e => { if (e.target.id === 'nb-look') lookOpen = e.target.open; if (e.target.id === 'nb-layers') layersOpen = e.target.open; }, true);
     $('nb-side').addEventListener('toggle', e => { const d = e.target; if (d.dataset.byCode) { delete d.dataset.byCode; return; } d.open ? open() : close(); });
     const p = $('nb-panel');
     p.addEventListener('mouseover', e => { const r = e.target.closest('[data-nb-ll]'); hover(r ? r.dataset.nbLl.split(',').map(Number) : null); });
@@ -9642,10 +9877,10 @@ const NearbyView = (() => {
       const x = e.target.closest('[data-nb-x]'); if (x) return exportAs(x.dataset.nbX);
     });
     p.addEventListener('change', e => {
-      if (e.target.id === 'nb-start') { start = e.target.value; p.innerHTML = panelHTML(); if (start === 'me' && !me) locate(); }
+      if (e.target.id === 'nb-start') { start = e.target.value; p.innerHTML = panelHTML(); if (start === 'me' && !me) locate(); if (res) run(); }
       else if (e.target.id === 'nb-how') { Drops.setNearFrom(e.target.value); if (res) run(); }   // v133: a new How near shows its results at once
       else if (e.target.matches('[data-nb-bizcat]')) { const k = e.target.dataset.nbBizcat; e.target.checked ? nbBizCats.add(k) : nbBizCats.delete(k); if (res) run(); }
-      else if (e.target.matches('.nb-chk input')) { e.target.checked ? chosen.add(e.target.value) : chosen.delete(e.target.value); { const { files, layers } = listsAvail(), sp = document.querySelector('#nb-look .nb-picked'); if (sp) sp.textContent = pickedText([...files, ...layers]); } render(); if (e.target.value === 'businesses') p.innerHTML = panelHTML(), res && showOut(); }
+      else if (e.target.matches('.nb-chk input')) { e.target.checked ? chosen.add(e.target.value) : chosen.delete(e.target.value); { const { files, layers } = listsAvail(), sp = document.querySelector('#nb-look > summary .nb-picked'), sl = document.querySelector('#nb-layers > summary .nb-picked'); if (sp) sp.textContent = pickedText([...files, ...layers]); if (sl) sl.textContent = pickedText(layers); } render(); if (e.target.value === 'businesses') p.innerHTML = panelHTML(), res && showOut(); if (res) run(); }   // v140: the map follows each change
     });
   }
   // for the table: one row per starting place
@@ -9686,7 +9921,17 @@ const NearbyView = (() => {
     map.getSource('nb-pin').setData({ type: 'FeatureCollection', features: pinned ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: pinned } }] : [] });
     document.querySelectorAll('[data-nb-ll].is-picked').forEach(el => el.classList.remove('is-picked'));
     if (pinned) document.querySelectorAll(`[data-nb-ll="${pinned.join(',')}"]`).forEach(el => el.classList.add('is-picked'));
-    if (pinned && pan) { const b = map.getBounds(); if (!b.contains(pinned)) map.easeTo({ center: pinned, duration: reducedMotion() ? 0 : 600 }); }
+    if (pinned && pan) { map.easeTo({ center: pinned, duration: reducedMotion() ? 0 : 600 }); detail(pinned); }
+    if (!pinned && detailPop) detailPop.remove();
+  }
+  // v140: a picked match gets a popup with what we know, contact details included
+  let detailPop = null;
+  function detail(ll) {
+    const key = ll.join(','), hit = res && res.rows.flatMap(r => res.lists.flatMap(l => r.m[l.key].filter(x => x.pl.ll && x.pl.ll.join(',') === key).map(x => ({ x, l })))) || [];
+    if (!hit.length) return;
+    const { x, l } = hit[0];
+    if (!detailPop) detailPop = new maplibregl.Popup({ closeButton: true, closeOnClick: true, offset: 12, maxWidth: '320px', className: 'bp-rec' });
+    detailPop.setLngLat(ll).setHTML(`<b>${esc(x.pl.name)}</b><br><span class="pop-lyr">${esc(l.label)} · ${esc(x.where)}${x.d != null && x.where !== t('nbM', { m: x.d }) ? ' · ' + esc(t('nbM', { m: x.d })) : ''}</span>${x.contact && x.contact !== x.pl.name ? `<div class="nb-contact">${esc(x.contact)}</div>` : ''}`).addTo(map);
   }
   // a match clicked on the map: open its starting place and list in the table, and scroll to it
   function revealMatch(sid, lkey, ll) {
@@ -10716,17 +10961,22 @@ const Parcels = (() => {
 function parcelFacts(s, onBlock) {
   if (!Parcels.available()) return '';
   const r = Parcels.peek(s) || (!onBlock && Facts.parcels(s));
-  if (!r) return `<dt>${esc(t('landuseRow'))}</dt><dd><span class="wait-inline">${esc(t('checking'))}</span></dd>`;
+  if (!r) return `<dt>${esc(t('luParcelsRow'))}</dt><dd><span class="wait-inline">${esc(t('checking'))}</span></dd>`;
   if (!r.lots) return '';
   // one line of codes; the names folded
   const codes = r.zones.slice(0, 4).map(z => `<i class="zsw" style="background:${zoningOf(z.code)[1]}"></i>${esc(z.code)}${r.zones.length > 1 ? ` <span class="svc">(${z.n})</span>` : ''}`).join(', ');
   const zones = foldDD(codes, r.zones.map(z => `<i class="zsw" style="background:${zoningOf(z.code)[1]}"></i>${esc(z.code)} <span class="svc">${esc(zoneName(z.name))}${r.zones.length > 1 ? ` (${z.n})` : ''}</span>`).join('<br>'), 'zoning');
   const color = Object.fromEntries(LANDUSE);
   const uses = `<table class="lu-table">${r.uses.map(([k, n]) => `<tr><td><i style="background:${color[k] || '#D8D5CE'}"></i>${esc(landuseName(k))}</td><td>${n}</td></tr>`).join('')}</table>`;
+  // v140: land use and the lot count in one folded row; closed, it says what the lots mainly are
+  const tot = r.uses.reduce((a, [, n]) => a + n, 0) || 1, top = r.uses.slice().sort((a, b) => b[1] - a[1]);
+  const dot = k => `<i class="lu-dot" style="background:${color[k] || '#D8D5CE'}"></i>`;
+  const main = !top.length ? '' : top[0][1] / tot >= 0.5 ? `${dot(top[0][0])}${esc(t('luMostly', { use: landuseName(top[0][0]) }))}`
+    : top.slice(0, 2).map(([k]) => dot(k) + esc(landuseName(k))).join(', ');
+  const sum = [main, esc(t('lotsOnly', { lots: r.lots }))].filter(Boolean).join(' · ');
   return `<dt>${esc(t('zoningRow'))}</dt><dd>${zones}</dd>
-      <dt>${esc(t('parcelsRow'))}</dt><dd>${esc(t('lotsOnly', { lots: r.lots }))}</dd>
       ${r.homes ? `<dt>${esc(t(onBlock ? 'homesOnBlock' : 'homesFacing'))}</dt><dd>${esc(t('homesFacingN', { n: r.homes.toLocaleString() }))}</dd>` : ''}
-      <dt>${esc(t('landuseRow'))}</dt><dd>${uses}<small class="lu-note">${esc(t(onBlock ? 'landuseNoteBlock' : 'landuseNote'))}</small></dd>`;
+      <dt>${esc(t('luParcelsRow'))}</dt><dd>${foldDD(sum, uses + `<small class="lu-note">${esc(t(onBlock ? 'landuseNoteBlock' : 'landuseNote'))}</small>`, 'landuse')}</dd>`;
 }
 function parcelFields(r) {
   return { lots: r ? r.lots : '', homes: r ? r.homes : '', land_use_2023: landuseText(r),
@@ -12101,6 +12351,7 @@ function drawBunting() {
   await Promise.race([AMLib.ready, new Promise(r => setTimeout(r, 3000))]);
   factsP.then(() => render());
   applyHash();
+  try { Ride.restoreTrace(); } catch (e) { console.warn('[block-party] trace', e); }
   // a copy's own files (SITES), unless the link already says which files to show
   if (SITE.files.length && !h.urls.length) for (const f of SITE.files) Drops.addURL(new URL(f.url, location.href).href, true, f.name);
   applyQuiet();

@@ -2,6 +2,43 @@
 
 All changes are in `index.html` unless noted. `data/streets.json` and `scripts/build_data.py` are unchanged since v1.
 
+## v140
+
+- **Nearby's "City layers" fold.** The layers under Look for are now their own fold called City layers (it said "Block Party's layers", or "Pathfinder's layers" there). Closed, it lists what's ticked.
+- **The map follows Nearby.** After a search, ticking or unticking a file or layer, a business kind, the starting place or How near runs it again, so the map and the list update at once.
+- **Picking a Nearby match** (in the panel, the table or on the map) centers the map on it and opens a popup with its name, list, how near, and contact details when we have them. Cards' Nearby lists show contact details too.
+- **A single street or corner as the starting place** goes by its name ("Haight St and Cole St") in the table and its menu, not "s:26414000".
+- **Business names** show under the dots from zoom 17 (was 18).
+- **Zoom level** sits under the zoom buttons and above the locate / ride / full screen / 3D buttons, in the same column, instead of floating over them.
+- **Cards: "Land use / parcels"** is one folded row. Closed, it says what the lots mainly are and how many ("Mostly Residential · 24 lots"); open, the full breakdown. The separate Parcels row is gone.
+
+## v139
+
+- **Streets ridden only in part.** A ride now keeps which 10 m stretches of each street you were on. A street you stop on, turn around on, or leave for a path partway shows what you rode, like "Ridden 0–130 m of 208 m", on its card and in the hover tip. On the map the part you didn't ride is washed out, with a dot where you left it, and the map key has a row for it. Stretches within 25 m of a corner count from the corner, so GPS lag at turns doesn't split a street.
+- **In for a bit, then onto a path or back.** A street you leave after riding 30 m of it (from a corner), or 50 m in the middle, now goes in even short of half its length.
+- **The route follows what you rode.** A street ridden in part ends where you left it. Route gaps start there, and a path within 12 m of that point joins with no gap. Route length, km on the Routes row, and the route's polyline count only the meters ridden.
+- **Kept in links and sheets.** `rs=` writes a partial street as `<cnn>:<from>-<to>` (meters from its from-corner, `+` between two stretches). Saved rows get `ride_part` and `ride_m`, and opening a saved route brings them back. Older links open as before.
+
+## v138
+
+- **Zoom out while following:** following you no longer pulls the map back to zoom 17 at every GPS fix. A ride starts at 17, but once you zoom by hand it keeps your zoom, through Follow me too. A two-finger pinch zooms without stopping the follow; dragging with one finger (or the mouse) still stops it. While your fingers are on the map it doesn't move under you, and it catches up when you let go.
+- **Heading up:** a new button in the ride bar turns the map so the way you're going is up, with you below the middle (clear of the ride bar) so more of the road ahead shows. It uses the phone's GPS heading while moving, else the last 20 m of your trace, and turns only for changes over 8°. Turning the map by hand is off while it's on; the compass button turns north back up. The choice is remembered.
+
+## v137
+
+- **OpenStreetMap ids:** clicking an OSM path opens a popup with its name and ids (the piece's full id, its way and the two nodes it runs between), each a copy chip with a link to openstreetmap.org. It also says whether the path was added or taken out. An OSM piece's card has the same row, and its hover tip shows the way.
+- **Links keep OSM ids:** an OSM piece in `pc6=` is `osm!name!polyline!id`, so the ids (and clicking the path again to take it out) survive a reload. A saved route's tab brings them back from `osm_id`. Older links still open, without ids.
+- **A saved route's GPS trace stays through a reload** of the same tab, as long as most of its streets are still in the selection. Start over clears it.
+
+## v136
+
+- **A saved ride's GPS trace shows on top of its streets.** It was a thin blue dotted line down the middle of the ride streets' wide blue casing, so it disappeared. It's now dark dots on a white band, and the map key has a "GPS trace" row (with its number of points) while one is shown. The same goes for the trace during a ride.
+- **Adding a ride's own tab from Drive brings its trace and marks.** Since v105 they live on the ride's Routes row, not in "… trace" / "… marks" tabs, so a route opened from its tab ("Open route") had none, and cleared a trace already shown.
+
+## v135
+
+- **Pathfinder has its own tab and home-screen icons:** two map pins with eyes, in `favicons/`. `SITES.pathfinder.icons` points at them, and boot swaps the three icon links in `<head>` when a site sets `icons`. Block Party keeps its icons in `img/`. Brought over as is from Pathfinder (civic-joy-fund/pathfinder#37), so the next sync merges cleanly.
+
 ## v134
 
 - **Focus → All your files:** clicks and hover go only to the files you've brought in, all of them at once, so a click near a street picks your row and not the street. It's offered when more than one file is shown; one file still has its own Focus.
