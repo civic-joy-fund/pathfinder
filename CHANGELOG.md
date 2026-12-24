@@ -2,6 +2,296 @@
 
 All changes are in `index.html` unless noted. `data/streets.json` and `scripts/build_data.py` are unchanged since v1.
 
+## v190
+
+- **The first step of an application, for Squarespace or any web page** (`pick/start.js`): name, organization and location, then on to the Airtable form with all of it filled in. Two lines to paste, set up for Civic Joy Fund's 2027 grants and the 2027 Block Party Fund. See `pick/SQUARESPACE.md`.
+- **Picking a location without a map:** type a street, choose a cross street, then choose the next cross street, one farther along, or just the corner. Each menu only offers what fits the one before. A street address finds its block. It works alone, and stays if the map can't load. On its own page: `pick/?map=off`.
+- **The map and the menus share one list:** a click on the map adds or takes out a block, and a menu choice shows on the map. The picker has a map-only embed for this (`?site=cjf-apply&embed=1&ui=map`), where one finger or the mouse wheel scrolls the page rather than the map.
+- `pick/logic.js` is Block Party's own street lookup, copied out of `index.html` by `scripts/build_pick_logic.mjs`.
+
+## v189
+
+- **Assessor blocks work again.** With the newest Assessor data, a block's number was overwritten by its median unit count, so labels said "1", a click outlined every block, and the panel stayed on "Checking…".
+- **The page's address keeps the Lots settings:** what lots and blocks are colored by, filters, labels, outlines, and blocks only (`lots=`, `blks=`, `lotf=`, `lotl=`, `lotv=`, `lotb=1`). Opening it shows the same map.
+- **Street names are easier to read:** a 2 px halo (was 1), and somewhat stronger color: darker on light maps, lighter on Dark, Black and satellite. Map menu → Street names has sliders for size, halo and contrast.
+- On Dark and Black, the Muni band is a muted brown instead of bright pink, and bike lanes, Slow Streets and their names use their lighter colors with a dark halo.
+- Block charts: sales are green, year built stays blue, and building work uses neither.
+- Blocks can be colored by the spread for homes only (houses and condo units), once sf-blocks' Assessor data has it (sf-blocks #265).
+
+## v187
+
+- On a phone, a link to a place or a file opens scrolled to the map. It stays put if you've already touched the page.
+- Street names over satellite are right after the Dark or Black style: they kept that style's dark grey text and black halo. They now always use the Light style's colors there, and the style's own come back when satellite is turned off.
+
+## v186
+
+- **Links open at a sensible zoom.** A link to lots, assessor blocks or census areas (`#pick=…`) used to stay on the whole city; now the map goes to them. Every link fits what it names, and no closer than zoom 17.5, so one lot or a short street shows with the blocks around it. A lot number that's gone shows its block.
+- A link with both streets and picked lots or blocks fits all of them.
+- A corner link could stop partway, around zoom 13, on phones. Links now jump to their place instead of gliding there.
+- On computers, a link's place is kept clear of the open map key.
+- A file in a link (or a site's own files) no longer moves the map away from the place the link names.
+
+## v185
+
+- **Labels** in the Lots key (#182): Off, Same as color, or Pick up to three fields (street number, year built, units, assessed value, last sale, use), one per line. A fourth replaces the first one picked, but never the street number. Labels start at zoom 17 when every field is short, else 18.
+- **Blocks get labels too**, from zoom 14, with the same choices: the block number instead of the street number, the block's total units, and the median of its lots for the rest. A block split by an alley is labeled on each piece.
+- **Map shows: By zoom / Blocks only.** Blocks only keeps the assessor blocks on the map when you zoom in, with their hover, click and labels.
+- **Show: Colors / Outlines only.** Outlines only turns the colors off and leaves lot or block outlines and labels.
+- Land use and Zoning can have labels and outlines too.
+- A lot's Copy URL keeps the labels and outlines (`lotl=num,yb`, `lotv=outline`).
+- Fixed from v184: the stripes for "no data" weren't drawn, only white.
+
+## v184
+
+- Lots and blocks with no data are white with light diagonal stripes, so they no longer look like water on the white map. The key's "no data" swatch matches.
+- With Focus on lots, a lot's hover also shows the building under the pointer, below the lot, instead of two hovers covering each other.
+- The folded key says "Coloring lots by year built" or "Coloring blocks by median year built", and the blocks bar has end labels like the lots bar.
+- The open key marks which of lots and blocks is on the map now ("On the map now" / "Zoom in to see" / "Zoom out to see") and fades the one that isn't. When the blocks follow the lots' field, the menu says "Color lots and blocks by": one menu for both.
+- Lot labels at zoom 18 start with the street number, once sf-blocks' lots tiles carry it (sf-blocks #262 and a new Assessor build).
+
+## v183
+
+- **The 1906 fire.** Layers → History, shoreline and sea level has a new row, **Fire of 1906**: the area that burned after the April 18 earthquake (DataSF's "Areas Damaged by Fire Following 1906 Earthquake", through sf-blocks). Choose one of:
+  - **Line**: the outline.
+  - **Area**: the outline, lightly filled.
+  - **Blocks**: today's assessor blocks colored by how much of each lies inside: all (90%+), most (50–90%) or part (5–50%). Hovering a block gives the share.
+  - The map key shows the row, with the three bands in Blocks.
+- The Layers section is renamed "History, shoreline and sea level".
+
+## v182
+
+- **Land use and Zoning get the same map key as Assessor.** Choosing Parcels → Land use or Zoning in Layers now shows the Lots key straight away: "Color lots by", the categories with counts for the lots in view, and Filters. The folded key also says "Coloring by Land use" (or Zoning) with its colors, and the toolbar shows "Lots: Land use ▾ ✕".
+  - You no longer need to open the Land use row in the key to see the categories.
+  - Picking an Assessor field from the key's menu switches the layer to Assessor; picking Land use or Zoning switches back.
+- Filters work on Planning's lots too, by land use or zoning. Assessor fields aren't in Planning's tiles, so the filter menu leaves them out there.
+
+## v181
+
+- **＋ Add as a card.** The pinned record for a lot or a block now has an "＋ Add as a card" button. The panel is for looking around, one record at a time; a card is for keeping, since it goes in the link, Copy / Save, the Table and Nearby. Once added, the button reads "✓ On your list" and takes you to the card. On phones it scrolls down to the card.
+- Cards hold lots or assessor blocks, not both. Adding a lot when you have block cards, or the other way round, replaces them, and the toast says so. Undo is in Select blocks.
+
+## v180
+
+- **Clicking a block shows its record.** Zoomed out, a click on an assessor block pins its totals and charts (year built, sales, building work) in the record panel and outlines the block in yellow.
+- **Records pin on desktop too.** Clicking a lot opens its record in the pinned panel at the side of the map, the way phones already did, instead of a popup that could sit off the edge of the map.
+- **The folded map key says what's showing.** Zoomed out it reads "Blocks: …" with the blocks' colors; zoomed in it says what the lots are colored by.
+- **Switching between blocks and lots.** When blocks and lots show the same thing in the same colors, they still fade into each other between zoom 14 and 15. When they show different things, the map switches at zoom 14 with no crossfade.
+- **One triangle in the map key.** Desktop browsers showed their own triangle next to ours.
+
+## v179
+
+- **Lot links work again.** A copied lot link ("Copy URL" on a lot record) opened on just the street. Two things were wrong:
+  - The page rewrote the link's address while starting up and dropped the lot, color and filter before reading them.
+  - The link never turned the Lots layer on; that setting was only saved in the browser it was copied from.
+
+  Now the link opens with Parcels on in the right mode (Assessor for assessor fields; Land use or Zoning for those), colored the same way, with the lot's record pinned.
+
+## v178
+
+- **Year built and last sale have their own palettes.** Year built is viridis (dark purple for the oldest, yellow for the newest), and last sale is cividis (navy to yellow). Neither shares colors with the money fields.
+- **Zoomed out, blocks show the same thing as the lots.** By default a block now takes the median of whatever the lots are colored by, in the same units and colors: assessed value, land, structure, land $/sq ft, year built, last sale, units, stories, building sq ft, condos on a lot, or most common use. Land use, zoning and kind of property have no block version, so blocks show total assessed value for those. Other choices are still in the "Zoomed out, blocks show" menu.
+- **Whole-block totals.** Blocks can be colored by total assessed value, total land or total structures, and hovering a block shows all three ("Whole block: $12.4M ($7.1M land, $5.3M structures)"). These need sf-blocks #257 and a new Assessor build.
+- **Block charts on street cards.** A street card's Lots section now lists the assessor blocks its lots are on, each with the year built, sales and building work charts. The first one is open. Before, the charts were only on block cards from Select blocks, which is why they weren't showing on phones.
+- **Phones: Start over, Clear selections and Options are under the map,** above the results they act on.
+- **Phones: the page no longer runs off the right edge.** One card's sweeping pill ("Sweeping: Tomorrow 12 PM") and the Pick blocks buttons were wider than the screen, which made the whole page 430 px wide on a 390 px phone and cut off Options, the map controls and the cards' right side.
+
+## v177
+
+- **Clicking an assessor block no longer zooms in.**
+- **Blocks in the bay sit under the water.** Assessor blocks that are underwater (4591A at India Basin and others) are drawn under the basemap's water, with their outline still showing, the same way census density is.
+- **Year built: 1900 is its own color.** Blocks whose median is exactly 1900 get a class of their own, and hovering one says how many of its parcels give 1900, which often just means "old, year not known". The block medians themselves are fixed in sf-blocks #255: they counted each condo unit, so one new condo building made a SoMa block read as built in the 2000s.
+
+## v176
+
+- **Card tiles open what they show.** Tapping a tile on a card (Lots, Trees, Businesses…) now opens its lists too, so one tap is enough.
+- **Assessor blocks on the map.** With Parcels → Assessor on, zoomed out (below 14) the map colors whole assessor blocks instead of lots, which tippecanoe thins out at those zooms anyway. They fade into lots between 14 and 15. By default a block takes the median of what the lots are colored by (value, land $/sq ft, year built); the Lots key has a "Zoomed out, blocks show" menu with median value, median land $/sq ft (all or recent sales), median year built, the spread of value or land $/sq ft within the block (highest minus lowest), and the homeowner's share. The spreads and median value need sf-blocks #252 and a new Assessor build; until then those choices stay hidden.
+- **Condo and apartment units as a table.** A building's units list is now a table (unit, sq ft, assessed, last sale year) in unit order, scrolling inside the record. The kind is shown once ("mostly Condo") and only noted on units that differ (a store condo, parking). Long event lists show 12 rows, then "Show N more" as a second table.
+- **Turning location off.** ◎ again (when the map is on you) turns location off, and the Nearby panel has a "Stop using my location" button. Picking streets while Nearby is set to "near me" switches it to your streets.
+- **Thinner multi-unit outlines.** The ring around condo / multi-unit lots is about half as wide.
+
+## v175
+
+- **Assessor charts on block cards:** a picked assessor block's card shows the Assessor's numbers and three charts, from sf-blocks' block summaries:
+  - **The numbers:** lots, parcels, units, median year built, land value per sq ft (all, and recent sales) and the homeowner's exemption share.
+  - **Year built, by parcel:** Decades by default, with Years beside it (remembered). In Decades, the 1900s are split into three thin bars (1900, 1901–05, 1906–09) under a dashed outline with the decade's total. 1900 is gray, as the roll often uses it for "old". Years has a column for each year and a dashed line at 1906, explained under the chart.
+  - **Sales by year, 2007 on.** Each condo unit's sale counts.
+  - **Building work by year, 2008 on:** additions, new buildings, condo conversions and splits.
+  - **Before the data is rebuilt:** the charts need sf-blocks#248's fields. Until the Assessor build runs again, the card says so.
+- **Table: businesses and trees in view.** With Businesses or Street trees on and the map zoomed in (15+), the Table lists them, up to 2,000. They follow the map as it moves and respect the business kind chips. A row's ◎ goes to it on the map, and hovering a row rings it.
+
+## v174
+
+- **Card tiles (#178):** an open street card now sums the street up in tiles, grouped like Layers:
+  - **Lots and land:** lots, homes, people
+  - **Getting around:** bike, Muni routes, Slow Street
+  - **Places & Things:** businesses, street trees, next to
+  - **Areas:** supervisor district (with the supervisor's name), neighborhood, neighbor groups
+- **Using the tiles:**
+  - A tap opens that tile's details under them, and again closes them. "Show everything" opens them all.
+  - A tile with nothing is dimmed; one still loading shows "…".
+  - The detail you picked last opens on the next card too (localStorage `bp-card-sec`).
+- **The top of the card** keeps addresses, length and Street View, slope, street sweeping and the elevation profile.
+- **Not changed:** closed (compact) cards and intersection cards.
+
+## v173
+
+- **New intro line:** "Click on a San Francisco street and find out everything about it." (Pathfinder keeps its own.)
+- **Nearby table:** the per-place Copy / CSV row now reads "Only what's near <place>:", and it only shows when there's more than one starting place. With one, the buttons in the table's head do the same thing.
+
+## v172
+
+- **A Map menu** replaces the Map · Sat · 3D buttons:
+  - **Style:** Light, White, Gray, Dark, Black or Satellite.
+  - **On the basemap:** Places, Buildings, Addresses, Highway shields.
+  - **Hills:** Hillshade and Contours, either or both.
+  - **3D:** Flat, Hills, or Hills + buildings. Flat loads no terrain (lightest on memory). The map's 3D button now only tilts and untilts, in any of the three, and it no longer turns the map flat.
+  - **Filter streets** opens the street filters. The ✦ Filter button is gone from the toolbar; the Map button carries its count.
+- **Layers, reorganized:**
+  - **Tiles on top:** Lots, Areas, Muni, Bike, Shops. A tap turns the layer on (as you last had it) or off, opens its section and flashes its row yellow. A tile that's on names its setting.
+  - **Folding sections:** Lots and land, Getting around, Places & Things, Areas (moved in from its own button), History and water, Your files. Each says what's on while folded, and remembers whether you left it open.
+  - **Moved out:** Basemap and Terrain went to the Map menu.
+- **Table** is an icon on the toolbar.
+
+## v171
+
+- **A narrower Lots key:**
+  - **Only lots · Everything** moves up to the key's title row, beside "Map key". Clicking it doesn't fold the key.
+  - **The key is set to 272 px while Lots is showing.** Before, the field menus and the basemap row stretched it to the full 330 px.
+  - **"Tap any street or corner to add it"** is left out while Lots is showing.
+
+## v170
+
+- **The Lots key, reordered:**
+  - **Color lots by** comes first: the field menu, an **Only lots · Everything** switch beside it (two buttons now, not one that flips), then the colors.
+  - **Filters** come at the foot: "Filters · 3 of 129 lots", the chips, then **＋ Filter by…**.
+- **After filtering the colored field:** the yellow note now points at the menu ("Pick another field above to color them by, e.g. Year built") and outlines it, instead of offering a row of buttons. The example is the first of Assessed value, Year built, Last sale, Land use, Units and Land value per sq ft that isn't in use.
+- **The folded key** says what's shown: "Coloring by Assessed value", the bar with its range, and "Filtering by Assessed value, Units" when filters are on.
+- **Lot labels at zoom 18** round to whole thousands ($646K, not $646.395K); values from $999,500 up read as millions. MapLibre's `number-format` ignores "no decimals", so these round first.
+- **Lot labels sit above the address pin**, so a searched address no longer hides its lot's value.
+- **The map's ⓘ credits start folded**; a click opens them.
+
+## v169
+
+- **Filtered-out lots stay quiet:** hovering or clicking a lot that a filter hides no longer shows a card (it used to say "Not on the Assessor's roll"). While a filter is on, lots not on the roll get no card either.
+- **Focus on lots → Table shows lots:** opening the Table while focused on lots lists the lots in view (up to 2,000), with or without a filter.
+- **The Table says what's filtered:** with Lots showing, a tag beside the count lists the filters, e.g. "Filtered: Year built: 1900".
+
+## v168
+
+- **The folded Map key shows the spread:** the lowest and highest values of the lots shown sit at either end of the color bar, with marks for the median (solid) and mean (dotted). Its tooltip gives all four and how many lots.
+- **"Color these lots by:"** once you filter the field the lots are colored by, a row of suggestions (Assessed value, Year built, Last sale, Units, Land value per sq ft, Land use) offers the next field to color them by, one tap each.
+- **Lots in the Table:** a **Lots** source:
+  - **Your streets' lots:** shown while a card's Land use section colors them.
+  - **Filtered lots in view:** with Parcels → Assessor, once a filter is on and up to 2,000 lots pass it. Past that, the menu says how many and to filter or zoom in.
+  - **Columns:** address, lot, kind, year built, units, stories, condos, building and lot sq ft, assessed, land and building value, land per sq ft and last sale. Sortable, with CSV like the other tables.
+  - **Rows:** hovering one outlines the lot; clicking one opens its record.
+
+## v167
+
+- **Lots mode sets up the map:** Layers → Parcels → **Assessor** switches to the white basemap and turns off Muni, bike lanes, the basemap's places and 3D. It also turns on Focus on lots, so taps go to lots, not streets. Turning Assessor off puts back what was there. A card's lots (from its Land use section) leave the map as it is.
+- **Phones:**
+  - **Focus works:** its menu no longer closes the moment you tap it. The same fix keeps the Lots menu open.
+  - **Records open pinned:** a lot's record opens straight into the bottom panel, which sits above the Map key's bar instead of covering it, and shrinks to fit when the key is open.
+- **The folded Map key shows the lots' colors as a bar,** like Joiner, with filtered-out steps faded.
+
+## v166
+
+- **Filter by one field, color by another:**
+  - A filter stays when you switch the field the lots are colored by.
+  - Filter Year built to 1900, then color by Assessed value: only those lots show, colored by value.
+  - Filters on different fields combine (a lot must pass them all).
+- **Chips:** each filter shows as a chip above the key, like "Year built: 1900" or "Units: 1". Its name opens that field's rows to change it, and ✕ clears it.
+- **＋ Filter by…** opens another field's rows under the key to filter by, without recoloring. Done closes them.
+- **Counts follow the filters:** each row counts the lots that pass the other filters.
+- **Land use and Zoning** have rows too, so you can filter by them (or color by them and filter by the Assessor's fields). Mixing them with the Assessor's fields needs the next Assessor build (sf-blocks #244); until then the key says so.
+- **Links keep filters:** Copy URL carries them (`lotf=yb:3;units:0`), so a shared link opens with the same filters.
+
+## v165
+
+- **Condo buildings stand out:** from zoom 14, lots with more than one unit get an inner ring (dark on pale colors, white on dark ones), hidden along with them when filtered out.
+- **Values on the map at zoom 18:** each lot shows its value for the field it's colored by ($1.2M, 1925, 3…), with "12 units" under condo buildings. The basemap's house numbers step aside meanwhile.
+- **The clicked lot's outline stands off the palette:** blue-green on the red-yellow money colors, amber on the others.
+- **Copy URL** (next to CSV) copies a link that opens on this lot with its record pinned, colored by the same field. The Copy next to the lot number is gone.
+- **The map key stays below the map's buttons,** scrolling inside when it's long, and its Lots section only shows while lots are colored.
+
+## v164
+
+- **Pinned record, tidier:** the address moves up into the bar, beside a 📌 (its tooltip has the hint) and the ⛶ and × buttons. The "Pinned…" line is gone, and so is the key at its foot.
+- **This year and the chart's year side by side:** the Assessed / Land / Building table has a column for this year and one for the year under the chart's pointer (the first year on record until you point). The readout line below the chart is gone.
+- **Numbers:** right-aligned in the table and the sales list; millions with one decimal ($4.0M, not $4M); the exact figure on hover.
+- **Copy data / CSV** on a lot's record: its numbers for every year (one row per lot and year; a condo building's units each get their own rows).
+- **Source and About on one line;** About opens its notes below.
+- **The Lots key is in the map key now,** at the top:
+  - a menu to pick the field, which helps once a filter leaves everything one color;
+  - the rows with counts;
+  - **Only lots / Everything**, the map key's in-between view.
+
+  When lots come on, the map key opens to just their key. The key no longer floats at the lower right, and it stays open when you open a record.
+
+## v163
+
+- **Finer steps at the low end of values,** where Prop 13's long-held places are: assessed value now starts under $50K, then $50–100K, $100–150K, $150–250K. 18% of lots are assessed under $250K and 7.6% under $100K. Land and building values get the same treatment.
+- **Counts in the key:** each row says how many lots are in it, for the lots in view (Parcels → Assessor) or your streets' lots (a card's lots), in both the Lots key and the map key.
+- **Filtering works for condo buildings:** a condo building's outline is in the tiles once per unit, so its see-through fill stacked up and stayed visible when filtered out. Hidden rows now draw nothing, and shown ones are nearly solid.
+- **Outlines that fit the color:** dark around the light end of a palette, light around the dark end. The palest end of each palette was dropped, so the lightest step still shows.
+- **The key moved** from under the Lots button to the lower right of the map, and into the foot of a pinned record when one is pinned. It folds with ▴ and has a title.
+- **Zoom-in hint:** a message says to zoom in when Assessor colors are on but the map is out past zoom 14.
+- **Pinned record:**
+  - narrower (260 px);
+  - **◎ Back to the lot** when you've panned it out of view;
+  - **⛶** for full screen.
+- **The record's chart has a y axis** ($0, the middle, and a round top). Until you point at it, it reads out the first year on record rather than repeating this year's numbers. The Assessed / Land / Building table has room for its labels.
+- "1 unit · 1 story", not "1 units · 1 stories".
+
+## v162
+
+- **Click the key to filter lots:** the Assessor's keys (under the Lots button, and in the map key with Parcels → Assessor) work like the map key's categories. The first click shows only that row's lots, the same row again shows all but it, other rows toggle.
+- **Year built in finer steps before 1906:** before 1880, the 1880s, the 1890s, 1900 on its own, then 1901–1905. Only about 1,700 lots are older than 1900, mostly listed on round years (1880, 1885, 1890), so decades are as fine as the data goes. 1900 alone is 12,850 lots, often the Assessor's stand-in for "old".
+- **More steps for condos:** 2, 3, 4, 5–9, 10–24, 25–49, 50–99, 100–199, 200–499 and 500 or more units on one lot.
+- **Assessor colors from zoom 14,** both Parcels → Assessor and a card's lots (the tiles hold every lot from 14).
+- **The hover gives years their own rows:** Built and Last sale.
+- **The pinned record is narrower** (300 px).
+- **The key under the Lots button folds** (▴), and gets out of the way while a lot's record is open over it.
+
+## v161
+
+- **The lot you click is outlined in yellow** while its record is open or pinned.
+- **Pin a record:** 📌 Pin in a lot's record keeps it in a panel at the lower right of the map (the bottom of the screen on phones). While it's pinned, a click on another lot shows that one there, without a popup. × unpins.
+- **Buckets that fit the data:** the steps come from the spread of the 2025 roll's 153,000 lots, with round numbers and meaningful years.
+  - **Year built:** before 1900, 1900–1905, 1906–1914 (after the 1906 earthquake), 1915–1929, 1930s, 1940s, 1950–1964, 1965–1989, 1990–2009, 2010 on. 1900 alone is 9% of lots, often the Assessor's stand-in for "old".
+  - **Last sale:** 5-year steps from 1990, the last few years on their own; "no sale on record" for the 35% with none.
+  - **Values:** nine steps, e.g. under $250K up to $5M and over for assessed value.
+  - **Units and stories:** 1, 2, 3–4 and so on, since 71% of lots have one unit and 85% one or two stories.
+- **A palette for each kind of field:** money (values, land value per sq ft) runs yellow to red; time (year built, last sale) yellow-green to blue, oldest buildings and most recent sales darkest; size (units, stories, building area, condos) pale to deep purple.
+- **The hover table lines up:** amounts in one right-aligned column, shares in their own.
+
+## v160
+
+- **Layers → Parcels → Assessor:** every lot on the map colored by a field of the Assessor's roll, from zoom 15 like the other Parcels modes. The **Lots ▾** button picks the field (assessed value to start), with its key under the button and in the map key.
+- **Lots from zoom 15:** a card's lots now show from zoom 15, like the Parcels layer (they started at 13, where the tiles leave many lots out).
+- **Percentages:** land and building value show as a share of the total in the hover, the record and the chart's readout.
+- **One click to switch records:** with a lot's record open, a click on another lot opens that one at once; a click elsewhere closes it.
+- **The Lots ▾ menu closes after a pick**, so the key under it shows.
+- **The map key folds itself away** the first time you add a street from the map or open a lot's record. Open it again and it stays open for the rest of the visit.
+
+## v159
+
+- **Lots for all your streets:** opening a card's Land use or Zoning section colors the lots of every checked street, not just that card's, and checking another street adds its lots. It stays on while any of those sections is open; ✕ on the new **Lots** button turns it off.
+- **Lots ▾ menu** (at the top of the map while lots are colored): color them by Planning's land use or zoning, or by the Assessor's roll: assessed value, land value, building value, land value per sq ft, year built, last sale, units, stories, building size, condos on the lot, kind of property, or use. The key under the button shows the steps.
+- **Hovering a lot** shows a short table: address, what it is, assessed value, land and building, plus whatever the lots are colored by.
+- **The lot record is tidier:**
+  - assessed, land and building in a table;
+  - the value chart also draws land, and marks sales (orange) and building work (green: stories, units or size changed);
+  - moving along the chart reads out that year's values;
+  - a table lists the sales and building changes. The roll has no sale prices, so the table gives the next year's assessed value, which a sale resets to about the price paid.
+  - The Prop 13 notes moved into **About**, next to the source.
+- **Fix:** a street's highlighted trees or businesses now go away when you uncheck that street, not only the last one checked.
+
+## v158
+
+- **A card's lots on the map** (#157): opening a card's **Land use / parcels** or **Zoning** section colors the lots it counted, by land use or by zoning, even with the Parcels layer off. Hovering a row in the open section (one land use, one zoning code) fades the other lots. One card at a time; closing the section clears it.
+- **A lot's record:** a click on one of those lots opens what the Assessor's roll says about it (sf-blocks #233): what it is, when it was built, units, stories, building and lot size, assessed value with a line from 2007, and the sales recorded. A condo building adds its units up and lists them. Read from sf-blocks' files on Cloudflare, one small file per block, only when you click. Homeowner's exemptions are never shown per lot.
+
 ## v157
 
 - **A setting for what a click on the map does** (Options → "A click on the map replaces the selection"), off by default so it can be tried first, in Pathfinder especially (#155). With it on, a click on a street or corner shows that one alone, with Undo in the message; Ctrl-click (⌘-click on a Mac) adds or takes off, as plain clicks do now. Routes and rides keep adding. Saved in this browser.
